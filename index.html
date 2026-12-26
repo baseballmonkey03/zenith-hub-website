@@ -4,17 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090a0d">
+<meta name="theme-color" content="#090a0e">
 <title>Zenith Hub</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+<style>
 :root {
-  --bg: #090a0d;
-  --silver: #dce1e9;
-  --muted: #9298a4;
-  --border: rgba(220,225,233,.12);
+  --background: #090a0e;
+  --panel: rgba(19,21,27,.78);
+  --silver: #e0e4eb;
+  --silver-muted: #a1a9b6;
+  --text-muted: #818997;
+  --border: rgba(220,228,240,.13);
+  --mouse-x: 50%;
+  --mouse-y: 50%;
 }
 
 * {
@@ -23,234 +29,557 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   min-height: 100vh;
-  background: var(--bg);
-  color: #f5f6f8;
-  font-family: Inter, Arial, sans-serif;
+  overflow-x: hidden;
+  background: var(--background);
+  color: #f4f5f7;
+  font-family: Inter, sans-serif;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
+  position: relative;
+  isolation: isolate;
 }
 
-body::before {
-  content: "";
+/* BACKGROUND */
+
+.background {
   position: fixed;
   inset: 0;
+  z-index: -5;
   pointer-events: none;
-  z-index: -1;
   background:
-    radial-gradient(ellipse at 50% 42%, rgba(190,200,215,.13), transparent 48%),
-    radial-gradient(ellipse at 15% 85%, rgba(110,120,140,.08), transparent 35%);
+    radial-gradient(ellipse at 50% 45%, #171a22 0%, #0d0f14 42%, #090a0e 80%);
 }
 
-body::after {
-  content: "";
+.grid {
   position: fixed;
   inset: 0;
+  z-index: -4;
   pointer-events: none;
-  opacity: .16;
-  z-index: -1;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E");
+  opacity: .19;
+  background-image:
+    linear-gradient(rgba(200,210,225,.045) 1px, transparent 1px),
+    linear-gradient(90deg,rgba(200,210,225,.045) 1px, transparent 1px);
+  background-size: 62px 62px;
+  mask-image: radial-gradient(ellipse at center,black,transparent 82%);
 }
 
-nav {
-  height: 76px;
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  opacity: .13;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
+
+.ambient {
+  position: fixed;
+  width: 700px;
+  height: 700px;
+  left: 50%;
+  top: 43%;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle,rgba(180,193,215,.085),transparent 68%);
+  filter: blur(45px);
+  pointer-events: none;
+  z-index: -2;
+  animation: ambientFloat 12s ease-in-out infinite alternate;
+}
+
+/* CURSOR SPOTLIGHT */
+
+.cursor-light {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    460px circle at var(--mouse-x) var(--mouse-y),
+    rgba(210,222,240,.105),
+    rgba(170,185,210,.045) 32%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+
+body.cursor-active .cursor-light {
+  opacity: 1;
+}
+
+.cursor-core {
+  position: fixed;
+  width: 260px;
+  height: 260px;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle,rgba(230,237,248,.075),transparent 70%);
+  transform: translate(-50%,-50%);
+  filter: blur(15px);
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+
+body.cursor-active .cursor-core {
+  opacity: 1;
+}
+
+/* HEADER */
+
+header {
+  width: 100%;
+  height: 82px;
   padding: 0 8%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--border);
-  background: rgba(9,10,13,.72);
-  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255,255,255,.075);
+  background: rgba(9,10,14,.58);
+  backdrop-filter: blur(22px);
+  position: relative;
+  z-index: 5;
 }
 
-.logo {
-  font-size: 21px;
-  font-weight: 900;
-  letter-spacing: 3px;
-  color: #f1f3f6;
-}
-
-.logo span {
-  color: #9da5b2;
-}
-
-.nav-right {
+.brand {
   display: flex;
   align-items: center;
-  gap: 9px;
-  color: #969daa;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.8px;
+  gap: 12px;
 }
 
-.status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #cbd2dc;
-  box-shadow: 0 0 10px rgba(220,225,233,.7);
-}
-
-main {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 75px 20px;
-}
-
-.content {
-  width: 100%;
-  max-width: 510px;
-  text-align: center;
-  animation: fadeUp .8s ease both;
-}
-
-.symbol {
-  width: 55px;
-  height: 55px;
-  margin: 0 auto 25px;
+.brand-symbol {
+  width: 34px;
+  height: 34px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(225,230,238,.25);
-  border-radius: 16px;
-  background: linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.025));
-  box-shadow: 0 8px 35px rgba(190,200,215,.09), inset 0 1px rgba(255,255,255,.13);
+  border: 1px solid rgba(220,228,240,.24);
+  border-radius: 10px;
+  background: linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.025));
+  box-shadow: inset 0 1px rgba(255,255,255,.12);
 }
 
-.symbol svg {
-  width: 27px;
-  height: 27px;
+.brand-symbol svg {
+  width: 19px;
+  height: 19px;
+  stroke: #dce2eb;
   fill: none;
-  stroke: #e2e6ed;
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.eyebrow {
-  color: #aeb5c1;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  margin-bottom: 13px;
+.brand-name {
+  color: #e9ecf1;
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
 }
 
-h1 {
-  font-size: clamp(38px,7vw,57px);
-  font-weight: 800;
-  letter-spacing: -2.8px;
-  line-height: 1.1;
+.brand-name span {
+  color: #8c95a4;
 }
 
-h1 span {
-  background: linear-gradient(110deg,#ffffff 5%,#aeb6c3 38%,#f4f5f7 58%,#858e9d 95%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: silverShine 8s linear infinite;
-}
-
-.description {
-  max-width: 390px;
-  margin: 18px auto 27px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-.button-wrap {
+.header-right {
   display: flex;
-  justify-content: center;
+  align-items: center;
+  gap: 22px;
 }
 
-button {
-  display: inline-flex;
+.header-label {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #89919e;
+}
+
+.header-divider {
+  height: 18px;
+  width: 1px;
+  background: rgba(255,255,255,.13);
+}
+
+.release-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #b7c0ce;
+}
+
+.release-dot {
+  width: 6px;
+  height: 6px;
+  background: #cbd4e0;
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(220,230,245,.8);
+}
+
+/* MAIN */
+
+main {
+  flex: 1;
+  width: 100%;
+  min-height: 620px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 11px;
-  padding: 14px 23px;
-  border: 1px solid rgba(255,255,255,.48);
-  border-radius: 8px;
-  background: linear-gradient(135deg,#edf0f4,#aeb6c2);
-  color: #111318;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  cursor: pointer;
-  box-shadow: 0 7px 28px rgba(190,200,215,.12);
-  transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+  padding: 75px 22px 95px;
 }
 
-button svg {
-  width: 15px;
-  height: 15px;
+.hero {
+  width: 100%;
+  max-width: 590px;
+  position: relative;
+  text-align: center;
+  animation: heroEnter 1s cubic-bezier(.2,.7,.2,1) both;
+}
+
+/* EMBLEM */
+
+.emblem-wrap {
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 29px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.emblem-ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(220,230,245,.19);
+  border-radius: 26px;
+  transform: rotate(45deg);
+  background: linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.012));
+  box-shadow:
+    0 0 45px rgba(200,215,240,.065),
+    inset 0 1px rgba(255,255,255,.16);
+}
+
+.emblem-ring::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(220,230,245,.12);
+  border-radius: 19px;
+}
+
+.emblem {
+  position: relative;
+  z-index: 1;
+  width: 45px;
+  height: 45px;
+  filter: drop-shadow(0 0 12px rgba(220,230,245,.22));
+}
+
+.emblem svg {
+  width: 100%;
+  height: 100%;
+  stroke: #e5e9f0;
   fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 1.45;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 35px rgba(210,220,235,.2);
-  filter: brightness(1.08);
+/* TITLES */
+
+.eyebrow {
+  color: #929baa;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
 }
 
-button:active {
-  transform: translateY(0);
+h1 {
+  font-size: clamp(39px,7vw,61px);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -3.4px;
+  color: #f0f2f6;
 }
 
-#status {
-  min-height: 20px;
-  margin-top: 15px;
-  color: #c5ccd6;
-  font-size: 11px;
+h1 span {
+  background: linear-gradient(
+    110deg,
+    #ffffff 0%,
+    #b5bdc9 24%,
+    #f5f7fa 48%,
+    #8993a2 74%,
+    #e2e6ed 100%
+  );
+  background-size: 220% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: chromeFlow 9s linear infinite;
 }
 
-.bottom-line {
-  width: 55px;
+.description {
+  max-width: 395px;
+  margin: 19px auto 32px;
+  color: #929aa8;
+  font-size: 13px;
+  line-height: 1.9;
+  font-weight: 400;
+}
+
+/* MAIN GLASS PANEL */
+
+.loader-panel {
+  width: 100%;
+  max-width: 410px;
+  margin: 0 auto;
+  padding: 23px;
+  position: relative;
+  border: 1px solid rgba(220,228,240,.14);
+  border-radius: 15px;
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.065),
+    rgba(255,255,255,.018) 55%,
+    rgba(255,255,255,.035)
+  );
+  box-shadow:
+    0 25px 75px rgba(0,0,0,.32),
+    inset 0 1px rgba(255,255,255,.08);
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+}
+
+.loader-panel::before {
+  content: "";
+  position: absolute;
+  width: 170px;
   height: 1px;
-  margin: 32px auto 0;
-  background: linear-gradient(90deg,transparent,#aeb6c2,transparent);
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg,transparent,#dfe5ef,transparent);
+  opacity: .65;
 }
 
-footer {
-  min-height: 65px;
-  padding: 20px 8%;
+.panel-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px solid var(--border);
-  color: #6f7682;
+  margin-bottom: 20px;
+}
+
+.panel-title {
+  font-family: "DM Mono", monospace;
   font-size: 10px;
-  letter-spacing: 1.3px;
+  letter-spacing: 1.6px;
+  color: #aeb7c5;
 }
 
-footer span:last-child {
-  color: #9299a5;
+.panel-version {
+  color: #77818f;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
 }
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
+.copy-button {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 8px;
+  background: linear-gradient(110deg,#e8ebf0,#b8c0cc 52%,#e0e4ea);
+  color: #15181e;
+  font-family: Inter, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+  box-shadow: 0 5px 25px rgba(190,205,225,.10);
 }
 
-@keyframes silverShine {
-  to { background-position: 200% center; }
+.copy-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 65%;
+  height: 100%;
+  transform: skewX(-22deg);
+  background: linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
+  transition: left .65s ease;
 }
 
-@media(max-width:600px) {
-  nav { padding: 0 6%; }
+.copy-button:hover::before {
+  left: 150%;
+}
+
+.copy-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 9px 32px rgba(205,215,230,.2);
+}
+
+.copy-button:active {
+  transform: translateY(0);
+}
+
+.copy-icon {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.panel-bottom {
+  margin-top: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #737c89;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: .6px;
+}
+
+.panel-bottom svg {
+  width: 12px;
+  height: 12px;
+  stroke: #9da8b7;
+  fill: none;
+  stroke-width: 1.5;
+}
+
+#status {
+  min-height: 18px;
+  margin-top: 14px;
+  color: #c8d0dc;
+  font-size: 11px;
+}
+
+/* LOWER DECORATION */
+
+.hero-line {
+  width: 100px;
+  height: 1px;
+  margin: 35px auto 0;
+  background: linear-gradient(90deg,transparent,#8994a4,transparent);
+  opacity: .55;
+}
+
+/* FOOTER */
+
+footer {
+  min-height: 68px;
+  padding: 20px 8%;
+  border-top: 1px solid rgba(255,255,255,.075);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  background: rgba(9,10,14,.55);
+  backdrop-filter: blur(16px);
+}
+
+.footer-left,
+.footer-right {
+  color: #727b88;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 1.4px;
+}
+
+.footer-right {
+  color: #929baa;
+}
+
+/* ANIMATIONS */
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes chromeFlow {
+  to { background-position: 220% center; }
+}
+
+@keyframes ambientFloat {
+  from { transform: translate(-50%,-48%) scale(.94); }
+  to { transform: translate(-50%,-52%) scale(1.07); }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  header {
+    height: 70px;
+    padding: 0 6%;
+  }
+
+  .header-label,
+  .header-divider {
+    display: none;
+  }
+
+  main {
+    min-height: 570px;
+    padding: 65px 20px 75px;
+  }
+
+  h1 {
+    font-size: clamp(37px,10vw,52px);
+    letter-spacing: -2.5px;
+  }
+
+  .description {
+    font-size: 12px;
+    max-width: 330px;
+  }
+
+  .loader-panel {
+    padding: 19px;
+  }
+
   footer {
-    padding: 20px 6%;
-    flex-direction: column;
-    gap: 10px;
+    padding: 19px 6%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
 }
 </style>
@@ -258,22 +587,44 @@ footer span:last-child {
 
 <body>
 
-<nav>
-  <div class="logo">ZENITH<span>.</span></div>
-  <div class="nav-right">
-    <span class="status-dot"></span>
-    OFFICIAL WEBSITE
+<div class="background"></div>
+<div class="grid"></div>
+<div class="noise"></div>
+<div class="ambient"></div>
+<div class="cursor-light"></div>
+<div class="cursor-core" id="cursorCore"></div>
+
+<header>
+  <div class="brand">
+    <div class="brand-symbol">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 2.5 14.7 9.3 21.5 12 14.7 14.7 12 21.5 9.3 14.7 2.5 12 9.3 9.3Z"/>
+      </svg>
+    </div>
+    <div class="brand-name">ZENITH<span>.</span></div>
   </div>
-</nav>
+
+  <div class="header-right">
+    <div class="header-label">OFFICIAL WEBSITE</div>
+    <div class="header-divider"></div>
+    <div class="release-label">
+      <span class="release-dot"></span>
+      ZENITH HUB
+    </div>
+  </div>
+</header>
 
 <main>
-  <section class="content">
+  <section class="hero">
 
-    <div class="symbol">
-      <svg viewBox="0 0 24 24">
-        <path d="M12 2.8 14.5 9.5 21.2 12 14.5 14.5 12 21.2 9.5 14.5 2.8 12 9.5 9.5Z"/>
-        <path d="m17.5 3 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/>
-      </svg>
+    <div class="emblem-wrap">
+      <div class="emblem-ring"></div>
+      <div class="emblem">
+        <svg viewBox="0 0 48 48">
+          <path d="M24 3.5 29.5 18.5 44.5 24 29.5 29.5 24 44.5 18.5 29.5 3.5 24 18.5 18.5Z"/>
+          <path d="M24 13 27.5 20.5 35 24 27.5 27.5 24 35 20.5 27.5 13 24 20.5 20.5Z"/>
+        </svg>
+      </div>
     </div>
 
     <div class="eyebrow">WELCOME TO</div>
@@ -281,32 +632,87 @@ footer span:last-child {
     <h1><span>ZENITH HUB</span></h1>
 
     <p class="description">
-      Access the latest Zenith Hub release and stay
-      up to date with future updates.
+      Access the latest Zenith Hub release.
+      Everything you need, in one place.
     </p>
 
-    <div class="button-wrap">
-      <button onclick="copyLoader()">
-        <svg viewBox="0 0 24 24">
-          <rect x="8" y="8" width="12" height="12" rx="2"/>
+    <div class="loader-panel">
+
+      <div class="panel-top">
+        <div class="panel-title">SCRIPT LOADER</div>
+        <div class="panel-version">ZENITH / RELEASE</div>
+      </div>
+
+      <button class="copy-button" onclick="copyLoader()">
+        <svg class="copy-icon" viewBox="0 0 24 24">
+          <rect x="8" y="8" width="13" height="13" rx="2"/>
           <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
         </svg>
         COPY LOADER
       </button>
+
+      <div id="status" role="status" aria-live="polite"></div>
+
+      <div class="panel-bottom">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 3 19 6v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6Z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+        OFFICIAL ZENITH HUB LOADER
+      </div>
+
     </div>
 
-    <div id="status" role="status" aria-live="polite"></div>
-    <div class="bottom-line"></div>
+    <div class="hero-line"></div>
 
   </section>
 </main>
 
 <footer>
-  <span>ZENITH HUB © 2026</span>
-  <span>OFFICIAL RELEASE</span>
+  <div class="footer-left">ZENITH HUB © 2026</div>
+  <div class="footer-right">OFFICIAL RELEASE</div>
 </footer>
 
 <script>
+/* CURSOR SPOTLIGHT */
+
+const root = document.documentElement;
+const cursorCore = document.getElementById("cursorCore");
+
+let targetX = window.innerWidth / 2;
+let targetY = window.innerHeight / 2;
+let currentX = targetX;
+let currentY = targetY;
+
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  document.addEventListener("mousemove", (event) => {
+    targetX = event.clientX;
+    targetY = event.clientY;
+    document.body.classList.add("cursor-active");
+  });
+
+  document.addEventListener("mouseleave", () => {
+    document.body.classList.remove("cursor-active");
+  });
+
+  function animateCursor() {
+    currentX += (targetX - currentX) * 0.12;
+    currentY += (targetY - currentY) * 0.12;
+
+    root.style.setProperty("--mouse-x", currentX + "px");
+    root.style.setProperty("--mouse-y", currentY + "px");
+
+    cursorCore.style.left = currentX + "px";
+    cursorCore.style.top = currentY + "px";
+
+    requestAnimationFrame(animateCursor);
+  }
+
+  animateCursor();
+}
+
+/* COPY LOADER */
+
 async function copyLoader() {
   const loader = 'loadstring(httpget("https://zenith-hub-website.vercel.app/api/loader", {["X-Zenith-Loader"]="1"}))()';
   const status = document.getElementById("status");
