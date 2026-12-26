@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zenith Hub</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:#080b12;
+  color:#f4f6ff;
+  font-family:Inter,Arial,sans-serif;
+  display:flex;
+  flex-direction:column;
+}
+nav{
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 9%;
+  border-bottom:1px solid #ffffff12;
+}
+.logo{font-size:22px;font-weight:800;letter-spacing:2px}
+.logo span{color:#8b7cff}
+.nav-label{color:#9299ad;font-size:13px}
+main{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:70px 20px;
+  text-align:center;
+}
+.content{max-width:680px}
+.tag{
+  display:inline-block;
+  color:#a99cff;
+  border:1px solid #8b7cff55;
+  background:#8b7cff12;
+  padding:9px 16px;
+  border-radius:30px;
+  font-size:12px;
+  letter-spacing:1.5px;
+  margin-bottom:28px;
+}
+h1{font-size:clamp(48px,9vw,82px);font-weight:850;letter-spacing:-4px}
+h1 span{
+  background:linear-gradient(90deg,#a99cff,#6b9cff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.description{
+  color:#9299ad;
+  line-height:1.8;
+  font-size:16px;
+  max-width:490px;
+  margin:22px auto 32px;
+}
+button{
+  background:#8875ff;
+  color:white;
+  border:0;
+  padding:16px 30px;
+  border-radius:9px;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s;
+}
+button:hover{background:#a092ff;transform:translateY(-2px)}
+#status{height:24px;margin-top:16px;color:#a99cff;font-size:13px}
+footer{
+  text-align:center;
+  padding:25px;
+  border-top:1px solid #ffffff12;
+  color:#606a80;
+  font-size:12px;
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">ZENITH<span>.</span></div>
+  <div class="nav-label">OFFICIAL WEBSITE</div>
+</nav>
+
+<main>
+  <div class="content">
+    <div class="tag">ZENITH HUB</div>
+    <h1>REACH <span>HIGHER.</span></h1>
+    <p class="description">
+      Welcome to Zenith Hub. Access the latest version
+      of the script and stay up to date with future updates.
+    </p>
+    <button onclick="copyLoader()">COPY LOADER</button>
+    <div id="status"></div>
+  </div>
+</main>
+
+<footer>ZENITH HUB © 2026</footer>
+
+<script>
+function copyLoader(){
+  const loader = 'loadstring(httpget("https://zenith-hub-website.vercel.app/api/loader", {["X-Zenith-Loader"]="1"}))()';
+  navigator.clipboard.writeText(loader).then(()=>{
+    document.getElementById("status").textContent="Loader copied successfully!";
+  }).catch(()=>{
+    document.getElementById("status").textContent="Unable to copy. Check browser permissions.";
+  });
+}
+</script>
+</body>
+</html>
