@@ -1,86 +1,230 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090a0d">
 <title>Zenith Hub</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  min-height:100vh;
-  background:#080b12;
-  color:#f4f6ff;
-  font-family:Inter,Arial,sans-serif;
-  display:flex;
-  flex-direction:column;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #090a0d;
+  --panel: #111318;
+  --silver: #dce0e7;
+  --muted: #858b97;
+  --border: rgba(220,224,231,.12);
 }
-nav{
-  height:76px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 9%;
-  border-bottom:1px solid #ffffff12;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-.logo{font-size:22px;font-weight:800;letter-spacing:2px}
-.logo span{color:#8b7cff}
-.nav-label{color:#9299ad;font-size:13px}
-main{
-  flex:1;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:70px 20px;
-  text-align:center;
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: #f4f5f7;
+  font-family: Inter, Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
 }
-.content{max-width:680px}
-.tag{
-  display:inline-block;
-  color:#a99cff;
-  border:1px solid #8b7cff55;
-  background:#8b7cff12;
-  padding:9px 16px;
-  border-radius:30px;
-  font-size:12px;
-  letter-spacing:1.5px;
-  margin-bottom:28px;
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(190,198,211,.10), transparent 48%),
+    radial-gradient(ellipse at 10% 90%, rgba(120,130,150,.07), transparent 35%);
+  z-index: -1;
 }
-h1{font-size:clamp(48px,9vw,82px);font-weight:850;letter-spacing:-4px}
-h1 span{
-  background:linear-gradient(90deg,#a99cff,#6b9cff);
-  -webkit-background-clip:text;
-  color:transparent;
+
+nav {
+  height: 82px;
+  padding: 0 9%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: rgba(9,10,13,.75);
+  backdrop-filter: blur(16px);
 }
-.description{
-  color:#9299ad;
-  line-height:1.8;
-  font-size:16px;
-  max-width:490px;
-  margin:22px auto 32px;
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #f2f3f5;
 }
-button{
-  background:#8875ff;
-  color:white;
-  border:0;
-  padding:16px 30px;
-  border-radius:9px;
-  font-size:14px;
-  font-weight:700;
-  cursor:pointer;
-  transition:.2s;
+
+.logo span {
+  background: linear-gradient(135deg,#fff,#8d949f);
+  -webkit-background-clip: text;
+  color: transparent;
 }
-button:hover{background:#a092ff;transform:translateY(-2px)}
-#status{height:24px;margin-top:16px;color:#a99cff;font-size:13px}
-footer{
-  text-align:center;
-  padding:25px;
-  border-top:1px solid #ffffff12;
-  color:#606a80;
-  font-size:12px;
+
+.nav-label {
+  color: #9298a3;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 90px 22px;
+  text-align: center;
+}
+
+.content {
+  width: 100%;
+  max-width: 760px;
+  animation: appear .9s ease both;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 17px;
+  border: 1px solid rgba(220,224,231,.19);
+  background: linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+  border-radius: 40px;
+  color: #c5cad3;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 32px;
+  box-shadow: 0 0 30px rgba(200,210,225,.04);
+}
+
+.tag-dot {
+  width: 6px;
+  height: 6px;
+  background: #dce0e7;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #dce0e7;
+}
+
+h1 {
+  font-size: clamp(52px,10vw,94px);
+  font-weight: 900;
+  letter-spacing: -6px;
+  line-height: 1.05;
+}
+
+h1 span {
+  background: linear-gradient(
+    115deg,
+    #ffffff 5%,
+    #aeb5c0 35%,
+    #f5f6f8 52%,
+    #747d8b 75%,
+    #dce0e7 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 200% auto;
+  animation: chrome 7s linear infinite;
+}
+
+.description {
+  max-width: 480px;
+  margin: 26px auto 35px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+}
+
+button {
+  position: relative;
+  padding: 16px 31px;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 9px;
+  background: linear-gradient(135deg,#f1f2f4,#aeb4bf);
+  color: #111318;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: .25s ease;
+  box-shadow: 0 8px 35px rgba(190,198,211,.10);
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(210,218,230,.19);
+  filter: brightness(1.08);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+#status {
+  min-height: 24px;
+  margin-top: 19px;
+  color: #c5cad3;
+  font-size: 12px;
+}
+
+.divider {
+  width: 65px;
+  height: 1px;
+  margin: 50px auto 0;
+  background: linear-gradient(90deg,transparent,#aeb5c0,transparent);
+}
+
+footer {
+  padding: 27px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  color: #626975;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+footer span:last-child {
+  color: #858b97;
+}
+
+@keyframes chrome {
+  to { background-position: 200% center; }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:600px) {
+  nav { padding: 0 6%; }
+  h1 { letter-spacing: -3px; }
+  footer { flex-direction: column; }
 }
 </style>
 </head>
+
 <body>
+
 <nav>
   <div class="logo">ZENITH<span>.</span></div>
   <div class="nav-label">OFFICIAL WEBSITE</div>
@@ -88,28 +232,46 @@ footer{
 
 <main>
   <div class="content">
-    <div class="tag">ZENITH HUB</div>
+    <div class="tag">
+      <span class="tag-dot"></span>
+      ZENITH HUB
+    </div>
+
     <h1>REACH <span>HIGHER.</span></h1>
+
     <p class="description">
       Welcome to Zenith Hub. Access the latest version
       of the script and stay up to date with future updates.
     </p>
-    <button onclick="copyLoader()">COPY LOADER</button>
-    <div id="status"></div>
+
+    <div class="actions">
+      <button onclick="copyLoader()">COPY LOADER</button>
+    </div>
+
+    <div id="status" role="status" aria-live="polite"></div>
+
+    <div class="divider"></div>
   </div>
 </main>
 
-<footer>ZENITH HUB © 2026</footer>
+<footer>
+  <span>ZENITH HUB © 2026</span>
+  <span>BUILT TO REACH HIGHER</span>
+</footer>
 
 <script>
-function copyLoader(){
+async function copyLoader() {
   const loader = 'loadstring(httpget("https://zenith-hub-website.vercel.app/api/loader", {["X-Zenith-Loader"]="1"}))()';
-  navigator.clipboard.writeText(loader).then(()=>{
-    document.getElementById("status").textContent="Loader copied successfully!";
-  }).catch(()=>{
-    document.getElementById("status").textContent="Unable to copy. Check browser permissions.";
-  });
+  const status = document.getElementById("status");
+
+  try {
+    await navigator.clipboard.writeText(loader);
+    status.textContent = "Loader copied successfully.";
+  } catch {
+    status.textContent = "Unable to copy. Check browser permissions.";
+  }
 }
 </script>
+
 </body>
 </html>
