@@ -12,10 +12,9 @@
 
 :root {
   --bg: #090a0d;
-  --panel: #111318;
-  --silver: #dce0e7;
-  --muted: #858b97;
-  --border: rgba(220,224,231,.12);
+  --silver: #dce1e9;
+  --muted: #9298a4;
+  --border: rgba(220,225,233,.12);
 }
 
 * {
@@ -27,7 +26,7 @@
 body {
   min-height: 100vh;
   background: var(--bg);
-  color: #f4f5f7;
+  color: #f5f6f8;
   font-family: Inter, Arial, sans-serif;
   display: flex;
   flex-direction: column;
@@ -39,41 +38,60 @@ body::before {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse at 50% 38%, rgba(190,198,211,.10), transparent 48%),
-    radial-gradient(ellipse at 10% 90%, rgba(120,130,150,.07), transparent 35%);
   z-index: -1;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(190,200,215,.13), transparent 48%),
+    radial-gradient(ellipse at 15% 85%, rgba(110,120,140,.08), transparent 35%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .16;
+  z-index: -1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E");
 }
 
 nav {
-  height: 82px;
-  padding: 0 9%;
+  height: 76px;
+  padding: 0 8%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid var(--border);
-  background: rgba(9,10,13,.75);
-  backdrop-filter: blur(16px);
+  background: rgba(9,10,13,.72);
+  backdrop-filter: blur(18px);
 }
 
 .logo {
-  font-size: 23px;
+  font-size: 21px;
   font-weight: 900;
   letter-spacing: 3px;
-  color: #f2f3f5;
+  color: #f1f3f6;
 }
 
 .logo span {
-  background: linear-gradient(135deg,#fff,#8d949f);
-  -webkit-background-clip: text;
-  color: transparent;
+  color: #9da5b2;
 }
 
-.nav-label {
-  color: #9298a3;
-  font-size: 11px;
-  letter-spacing: 2px;
-  font-weight: 600;
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #969daa;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #cbd2dc;
+  box-shadow: 0 0 10px rgba(220,225,233,.7);
 }
 
 main {
@@ -81,94 +99,106 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 90px 22px;
-  text-align: center;
+  padding: 75px 20px;
 }
 
 .content {
   width: 100%;
-  max-width: 760px;
-  animation: appear .9s ease both;
+  max-width: 510px;
+  text-align: center;
+  animation: fadeUp .8s ease both;
 }
 
-.tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 10px 17px;
-  border: 1px solid rgba(220,224,231,.19);
-  background: linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
-  border-radius: 40px;
-  color: #c5cad3;
-  font-size: 11px;
+.symbol {
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 25px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(225,230,238,.25);
+  border-radius: 16px;
+  background: linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.025));
+  box-shadow: 0 8px 35px rgba(190,200,215,.09), inset 0 1px rgba(255,255,255,.13);
+}
+
+.symbol svg {
+  width: 27px;
+  height: 27px;
+  fill: none;
+  stroke: #e2e6ed;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.eyebrow {
+  color: #aeb5c1;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 2px;
-  margin-bottom: 32px;
-  box-shadow: 0 0 30px rgba(200,210,225,.04);
-}
-
-.tag-dot {
-  width: 6px;
-  height: 6px;
-  background: #dce0e7;
-  border-radius: 50%;
-  box-shadow: 0 0 10px #dce0e7;
+  letter-spacing: 3px;
+  margin-bottom: 13px;
 }
 
 h1 {
-  font-size: clamp(52px,10vw,94px);
-  font-weight: 900;
-  letter-spacing: -6px;
-  line-height: 1.05;
+  font-size: clamp(38px,7vw,57px);
+  font-weight: 800;
+  letter-spacing: -2.8px;
+  line-height: 1.1;
 }
 
 h1 span {
-  background: linear-gradient(
-    115deg,
-    #ffffff 5%,
-    #aeb5c0 35%,
-    #f5f6f8 52%,
-    #747d8b 75%,
-    #dce0e7 100%
-  );
+  background: linear-gradient(110deg,#ffffff 5%,#aeb6c3 38%,#f4f5f7 58%,#858e9d 95%);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  background-size: 200% auto;
-  animation: chrome 7s linear infinite;
+  animation: silverShine 8s linear infinite;
 }
 
 .description {
-  max-width: 480px;
-  margin: 26px auto 35px;
+  max-width: 390px;
+  margin: 18px auto 27px;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 13px;
   line-height: 1.9;
 }
 
-.actions {
+.button-wrap {
   display: flex;
   justify-content: center;
 }
 
 button {
-  position: relative;
-  padding: 16px 31px;
-  border: 1px solid rgba(255,255,255,.45);
-  border-radius: 9px;
-  background: linear-gradient(135deg,#f1f2f4,#aeb4bf);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 14px 23px;
+  border: 1px solid rgba(255,255,255,.48);
+  border-radius: 8px;
+  background: linear-gradient(135deg,#edf0f4,#aeb6c2);
   color: #111318;
-  font-size: 12px;
-  font-weight: 900;
+  font-size: 11px;
+  font-weight: 800;
   letter-spacing: 1.5px;
   cursor: pointer;
-  transition: .25s ease;
-  box-shadow: 0 8px 35px rgba(190,198,211,.10);
+  box-shadow: 0 7px 28px rgba(190,200,215,.12);
+  transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+}
+
+button svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 40px rgba(210,218,230,.19);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 35px rgba(210,220,235,.2);
   filter: brightness(1.08);
 }
 
@@ -177,48 +207,51 @@ button:active {
 }
 
 #status {
-  min-height: 24px;
-  margin-top: 19px;
-  color: #c5cad3;
-  font-size: 12px;
+  min-height: 20px;
+  margin-top: 15px;
+  color: #c5ccd6;
+  font-size: 11px;
 }
 
-.divider {
-  width: 65px;
+.bottom-line {
+  width: 55px;
   height: 1px;
-  margin: 50px auto 0;
-  background: linear-gradient(90deg,transparent,#aeb5c0,transparent);
+  margin: 32px auto 0;
+  background: linear-gradient(90deg,transparent,#aeb6c2,transparent);
 }
 
 footer {
-  padding: 27px 20px;
-  border-top: 1px solid var(--border);
+  min-height: 65px;
+  padding: 20px 8%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 15px;
-  color: #626975;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  color: #6f7682;
   font-size: 10px;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.3px;
 }
 
 footer span:last-child {
-  color: #858b97;
+  color: #9299a5;
 }
 
-@keyframes chrome {
-  to { background-position: 200% center; }
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(18px); }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes silverShine {
+  to { background-position: 200% center; }
 }
 
 @media(max-width:600px) {
   nav { padding: 0 6%; }
-  h1 { letter-spacing: -3px; }
-  footer { flex-direction: column; }
+  footer {
+    padding: 20px 6%;
+    flex-direction: column;
+    gap: 10px;
+  }
 }
 </style>
 </head>
@@ -227,36 +260,50 @@ footer span:last-child {
 
 <nav>
   <div class="logo">ZENITH<span>.</span></div>
-  <div class="nav-label">OFFICIAL WEBSITE</div>
+  <div class="nav-right">
+    <span class="status-dot"></span>
+    OFFICIAL WEBSITE
+  </div>
 </nav>
 
 <main>
-  <div class="content">
-    <div class="tag">
-      <span class="tag-dot"></span>
-      ZENITH HUB
+  <section class="content">
+
+    <div class="symbol">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 2.8 14.5 9.5 21.2 12 14.5 14.5 12 21.2 9.5 14.5 2.8 12 9.5 9.5Z"/>
+        <path d="m17.5 3 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/>
+      </svg>
     </div>
 
-    <h1>REACH <span>HIGHER.</span></h1>
+    <div class="eyebrow">WELCOME TO</div>
+
+    <h1><span>ZENITH HUB</span></h1>
 
     <p class="description">
-      Welcome to Zenith Hub. Access the latest version
-      of the script and stay up to date with future updates.
+      Access the latest Zenith Hub release and stay
+      up to date with future updates.
     </p>
 
-    <div class="actions">
-      <button onclick="copyLoader()">COPY LOADER</button>
+    <div class="button-wrap">
+      <button onclick="copyLoader()">
+        <svg viewBox="0 0 24 24">
+          <rect x="8" y="8" width="12" height="12" rx="2"/>
+          <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
+        </svg>
+        COPY LOADER
+      </button>
     </div>
 
     <div id="status" role="status" aria-live="polite"></div>
+    <div class="bottom-line"></div>
 
-    <div class="divider"></div>
-  </div>
+  </section>
 </main>
 
 <footer>
   <span>ZENITH HUB © 2026</span>
-  <span>BUILT TO REACH HIGHER</span>
+  <span>OFFICIAL RELEASE</span>
 </footer>
 
 <script>
