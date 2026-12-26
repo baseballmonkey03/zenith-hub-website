@@ -1,13 +1,24 @@
-
 export default async function handler(req, res) {
-  // Only respond to requests carrying the Matcha loader header.
   if (req.headers["x-zenith-loader"] !== "1") {
     return res.status(404).send("Not found");
   }
 
   try {
+    const token = process.env.GITHUB_TOKEN;
+
+    if (!token) {
+      return res.status(500).send("GitHub token is not configured");
+    }
+
     const response = await fetch(
-      "https://raw.githubusercontent.com/baseballmonkey03/Zenith-Hub/refs/heads/main/hub.lua"
+      "https://api.github.com/repos/baseballmonkey03/zenith-hub-source/contents/hub.lua?ref=main",
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/vnd.github.raw",
+          "X-GitHub-Api-Version": "2022-11-28"
+        }
+      }
     );
 
     if (!response.ok) {
