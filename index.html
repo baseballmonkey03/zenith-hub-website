@@ -184,8 +184,12 @@
     .hero-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-top: 30px;
+      gap: 13px;
+      margin-top: 32px;
+    }
+
+    .hero-actions a {
+      letter-spacing: .15px;
     }
 
     .primary-link,
@@ -202,13 +206,39 @@
     }
 
     .primary-link {
-      background: #d8dce3;
+      position: relative;
+      gap: 13px;
+      min-width: 158px;
+      padding: 0 17px 0 20px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #f0f2f5 0%, #c4cad4 100%);
       color: #101216;
+      box-shadow: 0 8px 26px rgba(215,220,230,.13), inset 0 1px 0 rgba(255,255,255,.8);
+    }
+
+    .primary-link::after {
+      content: "↗";
+      font-size: 15px;
+      line-height: 1;
+      transition: transform .2s ease;
     }
 
     .primary-link:hover {
-      background: white;
-      transform: translateY(-2px);
+      background: linear-gradient(135deg, #fff 0%, #d9dee7 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(215,220,230,.2), inset 0 1px 0 rgba(255,255,255,.9);
+    }
+
+    .primary-link:hover::after {
+      transform: translate(2px, -2px);
+    }
+
+    .primary-link:focus-visible,
+    .secondary-link:focus-visible,
+    .copy-button:focus-visible,
+    .discord-link:focus-visible {
+      outline: 2px solid #e4e8ef;
+      outline-offset: 4px;
     }
 
     .secondary-link {
@@ -263,80 +293,113 @@
       object-fit: cover;
     }
 
-    /* Loader */
+    /* Final loader section */
 
     .loader {
+      position: relative;
       max-width: 850px;
-      margin: 115px auto 0;
-      padding: 30px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
+      margin: 125px auto 35px;
+      padding: 38px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 11px;
       background:
-        linear-gradient(135deg, rgba(255,255,255,.035), transparent 65%),
-        var(--surface);
-      box-shadow: 0 20px 65px rgba(0,0,0,.2);
+        radial-gradient(ellipse at 50% 0%, rgba(190,200,215,.12), transparent 58%),
+        linear-gradient(145deg, rgba(255,255,255,.045), transparent 55%),
+        #101216;
+      box-shadow: 0 28px 85px rgba(0,0,0,.34);
     }
 
-    .loader-top {
-      display: flex;
+    .loader::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 38px;
+      right: 38px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(225,230,240,.42), transparent);
+    }
+
+    .loader-intro {
+      margin-bottom: 31px;
+      text-align: center;
+    }
+
+    .loader-eyebrow {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 24px;
+      gap: 9px;
     }
 
-    .loader-heading {
-      display: flex;
-      align-items: center;
-      gap: 13px;
+    .loader-eyebrow::before,
+    .loader-eyebrow::after {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: rgba(210,218,230,.42);
     }
 
-    .loader-icon {
-      width: 36px;
-      height: 36px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      background: var(--surface-light);
-      color: #d9dde4;
-      font-size: 17px;
+    .loader-eyebrow {
+      color: #aab0ba;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2.3px;
+      text-transform: uppercase;
     }
 
     .loader h2 {
-      font-size: 15px;
-      font-weight: 700;
+      margin-top: 12px;
+      font-size: 27px;
+      font-weight: 750;
+      letter-spacing: -1px;
     }
 
     .loader-subtitle {
-      margin-top: 5px;
+      max-width: 430px;
+      margin: 10px auto 0;
       color: var(--muted);
-      font-size: 10px;
+      font-size: 11px;
+      line-height: 1.8;
     }
 
     .loader-type {
-      padding: 7px 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 16px;
+      padding: 7px 10px;
       border: 1px solid var(--line);
       border-radius: 4px;
-      color: #aeb4bf;
-      font-size: 10px;
-      letter-spacing: .4px;
+      color: #b7bdc7;
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    .loader-type::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #aeb8aa;
+      box-shadow: 0 0 8px rgba(174,184,170,.45);
     }
 
     .loader-command {
-      min-height: 62px;
+      min-height: 68px;
       display: flex;
       align-items: center;
       gap: 18px;
-      padding: 10px 11px 10px 17px;
-      border: 1px solid rgba(255,255,255,.09);
-      border-radius: 6px;
+      padding: 12px 13px 12px 19px;
+      border: 1px solid rgba(255,255,255,.11);
+      border-radius: 7px;
       background: #090a0d;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
     }
 
     .loader-command code {
       flex: 1;
       min-width: 0;
-      color: #c3c8d1;
+      color: #cbd0d9;
       font-family: Consolas, "Courier New", monospace;
       font-size: 12px;
       line-height: 1.8;
@@ -345,13 +408,13 @@
 
     .copy-button {
       flex: 0 0 auto;
-      min-width: 88px;
-      height: 38px;
+      min-width: 112px;
+      height: 42px;
       border: 0;
-      border-radius: 4px;
+      border-radius: 5px;
       background: #d8dce3;
       color: #101216;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       cursor: pointer;
       transition: .2s ease;
@@ -359,7 +422,8 @@
 
     .copy-button:hover {
       background: white;
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 7px 20px rgba(0,0,0,.25);
     }
 
     .copy-button.copied {
@@ -370,7 +434,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 16px;
+      margin-top: 17px;
       color: #747b87;
       font-size: 10px;
     }
@@ -386,6 +450,195 @@
       height: 6px;
       border-radius: 50%;
       background: #aeb8aa;
+    }
+
+    /* Planned features */
+
+    .features {
+      max-width: 850px;
+      margin: 125px auto 0;
+    }
+
+    .features-heading {
+      margin-bottom: 27px;
+    }
+
+    .features-kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #aab0ba;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+    }
+
+    .features-kicker::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: #858d9a;
+    }
+
+    .features-title {
+      margin-top: 15px;
+      font-size: 32px;
+      line-height: 1.15;
+      letter-spacing: -1.2px;
+    }
+
+    .features-description {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .feature-card {
+      position: relative;
+      min-height: 142px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      padding: 25px 27px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background:
+        radial-gradient(ellipse at 90% 50%, rgba(160,170,190,.09), transparent 48%),
+        linear-gradient(135deg, rgba(255,255,255,.035), transparent 70%),
+        var(--surface);
+      box-shadow: 0 18px 55px rgba(0,0,0,.18);
+      transition: border-color .25s ease, transform .25s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255,255,255,.19);
+    }
+
+    .feature-info {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 8px;
+      background: linear-gradient(145deg, #242932, #12151a);
+      color: #e1e4e9;
+      font-size: 20px;
+    }
+
+    .feature-name {
+      color: #edf0f4;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -.2px;
+    }
+
+    .feature-detail {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .feature-status {
+      flex: 0 0 auto;
+      padding: 8px 11px;
+      border: 1px solid rgba(205,190,145,.2);
+      border-radius: 4px;
+      background: rgba(205,190,145,.06);
+      color: #c9bb96;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .features-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      margin-top: 22px;
+      padding: 22px 25px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255,255,255,.018);
+    }
+
+    .features-cta p {
+      color: #c6cbd3;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .features-cta p span {
+      display: block;
+      margin-top: 3px;
+      color: #777e89;
+      font-size: 10px;
+    }
+
+    .discord-link {
+      height: 39px;
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 15px;
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: 5px;
+      background: #d8dce3;
+      color: #101216;
+      font-size: 10px;
+      font-weight: 800;
+      transition: .2s ease;
+    }
+
+    .discord-link:hover {
+      transform: translateY(-2px);
+      background: white;
+    }
+
+    .discord-link span {
+      font-size: 14px;
+    }
+
+    /* Scroll reveal: each element reveals once and stays visible */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition:
+        opacity .8s ease,
+        transform .8s cubic-bezier(.2,.7,.2,1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+      will-change: auto;
+    }
+
+    .feature-card.reveal {
+      transition-delay: .12s;
+    }
+
+    .features-cta.reveal {
+      transition-delay: .22s;
     }
 
     /* Footer */
@@ -420,6 +673,235 @@
     .footer-right a:hover {
       color: white;
     }
+
+    /* Additional visual polish */
+    body {
+      background:
+        radial-gradient(ellipse at 50% 8%, rgba(155,165,185,.13), transparent 34%),
+        radial-gradient(ellipse at 8% 48%, rgba(110,120,140,.045), transparent 30%),
+        var(--background);
+    }
+
+    .page::before {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      top: 0;
+      left: 50%;
+      width: 1px;
+      height: 100vh;
+      background: linear-gradient(180deg, transparent, rgba(255,255,255,.035), transparent);
+      pointer-events: none;
+    }
+
+    .navbar {
+      height: 88px;
+    }
+
+    .brand {
+      letter-spacing: 1.1px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 7px 22px rgba(0,0,0,.28);
+    }
+
+    .nav-right {
+      letter-spacing: 1.1px;
+      font-size: 9px;
+    }
+
+    main {
+      padding-top: 112px;
+    }
+
+    .hero {
+      max-width: 880px;
+      gap: 72px;
+    }
+
+    .hero-copy {
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: 82px;
+      letter-spacing: -5.8px;
+      line-height: .96;
+      text-shadow: 0 12px 45px rgba(255,255,255,.055);
+    }
+
+    .hero h1 span {
+      background: linear-gradient(110deg, #cbd0d9 5%, #737c8b 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .game-name {
+      font-size: 23px;
+      letter-spacing: -.7px;
+    }
+
+    .description {
+      max-width: 405px;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .primary-link,
+    .secondary-link {
+      height: 44px;
+      border-radius: 6px;
+    }
+
+    .primary-link {
+      box-shadow: 0 7px 24px rgba(215,220,230,.10);
+    }
+
+    .artwork-wrap {
+      width: 300px;
+      height: 300px;
+    }
+
+    .artwork-wrap::after {
+      content: "";
+      position: absolute;
+      inset: -13px;
+      border: 1px solid rgba(255,255,255,.055);
+      border-radius: 17px;
+      transform: rotate(3deg);
+      pointer-events: none;
+    }
+
+    .game-image {
+      width: 300px;
+      height: 300px;
+      border-radius: 14px;
+      box-shadow: 0 28px 85px rgba(0,0,0,.52), 0 0 0 7px rgba(255,255,255,.018);
+    }
+
+    .loader {
+      margin-top: 135px;
+      padding: 44px 48px 35px;
+      border-radius: 12px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(190,200,215,.14), transparent 55%),
+        linear-gradient(145deg, rgba(255,255,255,.05), transparent 60%),
+        #101216;
+    }
+
+    .loader h2 {
+      font-size: 30px;
+      letter-spacing: -1.25px;
+    }
+
+    .loader-command {
+      min-height: 72px;
+      border-radius: 8px;
+    }
+
+    .features {
+      margin-top: 145px;
+    }
+
+    .features-heading {
+      margin-bottom: 31px;
+    }
+
+    .features-title {
+      font-size: 37px;
+      letter-spacing: -1.6px;
+    }
+
+    .features-description {
+      font-size: 12px;
+    }
+
+    .feature-card {
+      min-height: 154px;
+      padding: 29px 31px;
+      border-radius: 10px;
+      background:
+        radial-gradient(ellipse at 100% 0%, rgba(180,190,210,.10), transparent 50%),
+        linear-gradient(120deg, rgba(255,255,255,.045), transparent 68%),
+        #101216;
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      flex-basis: 52px;
+      border-radius: 10px;
+      font-size: 21px;
+    }
+
+    .feature-name {
+      font-size: 16px;
+    }
+
+    .feature-detail {
+      font-size: 11px;
+    }
+
+    .feature-status {
+      padding: 9px 12px;
+      letter-spacing: 1.15px;
+    }
+
+    .features-cta {
+      min-height: 82px;
+      padding: 22px 26px;
+      border-radius: 9px;
+      background: linear-gradient(100deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+    }
+
+    .discord-link {
+      height: 42px;
+      border-radius: 6px;
+      padding: 0 17px;
+    }
+
+    .footer {
+      min-height: 88px;
+      margin-top: 20px;
+    }
+
+    .footer-brand {
+      letter-spacing: 1px;
+    }
+
+    .reveal {
+      transform: translateY(30px);
+      transition:
+        opacity .9s ease,
+        transform .9s cubic-bezier(.18,.72,.25,1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .primary-link,
+      .secondary-link,
+      .game-image,
+      .feature-card,
+      .discord-link,
+      .copy-button {
+        transition: none;
+      }
+    }
+
   </style>
 </head>
 
@@ -452,12 +934,12 @@
           <p class="game-name">Blox Fruits</p>
 
           <p class="description">
-            A dedicated Blox Fruits script experience for Matcha.
-            Get started with the latest Zenith Hub loader below.
+            A Blox Fruits script hub built for Matcha LuaVM.
+            Grab the loader below to launch Zenith Hub.
           </p>
 
           <div class="hero-actions">
-            <a class="primary-link" href="#loader">Get Started</a>
+            <a class="primary-link" href="#loader">Get the Script</a>
             <a
               class="secondary-link"
               href="https://www.roblox.com/games/2753915549/Blox-Fruits"
@@ -487,16 +969,53 @@
         </div>
       </section>
 
-      <section class="loader" id="loader" aria-labelledby="loader-title">
-        <div class="loader-top">
-          <div class="loader-heading">
-            <div class="loader-icon">⌘</div>
+
+      <section class="features" aria-labelledby="features-title">
+        <div class="features-heading reveal">
+          <div class="features-kicker">THE ROADMAP</div>
+          <h2 class="features-title" id="features-title">Planned Features</h2>
+          <p class="features-description">
+            Here's a look at what is currently being worked on for Zenith Hub.
+          </p>
+        </div>
+
+        <article class="feature-card reveal">
+          <div class="feature-info">
+            <div class="feature-icon" aria-hidden="true">↗</div>
             <div>
-              <h2 id="loader-title">Script Loader</h2>
-              <p class="loader-subtitle">Copy the command to get started.</p>
+              <h3 class="feature-name">Sea 2 + 3 Auto Level</h3>
+              <p class="feature-detail">
+                Automatic leveling support for the Second and Third Sea.
+              </p>
             </div>
           </div>
+          <span class="feature-status">In Development</span>
+        </article>
 
+        <div class="features-cta reveal">
+          <p>
+            Want to see more features?
+            <span>Suggest what you'd like to see added to Zenith Hub.</span>
+          </p>
+          <a
+            class="discord-link"
+            href="https://discord.com/channels/1586559666513649737/1586566311650263113"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>↗</span>
+            Suggest Features
+          </a>
+        </div>
+      </section>
+
+      <section class="loader reveal" id="loader" aria-labelledby="loader-title">
+        <div class="loader-intro">
+          <p class="loader-eyebrow">YOUR ZENITH HUB LOADER</p>
+          <h2 id="loader-title">Copy the Script</h2>
+          <p class="loader-subtitle">
+            Copy this loader, then run it in Matcha LuaVM to launch Zenith Hub.
+          </p>
           <span class="loader-type">MATCHA LUA</span>
         </div>
 
@@ -510,11 +1029,12 @@
         <div class="loader-bottom">
           <span>
             <span class="loader-bottom-dot"></span>
-            Loader available
+            MATCHA LUAVM LOADER
           </span>
           <span>Zenith Hub · Blox Fruits</span>
         </div>
       </section>
+
     </main>
 
     <footer class="footer">
@@ -559,6 +1079,28 @@
         copyButton.classList.remove("copied");
       }, 1400);
     });
+
+    // Reveal roadmap content as it enters the viewport.
+    // Once revealed, each item stays visible.
+    const revealItems = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.14,
+        rootMargin: "0px 0px -35px 0px"
+      });
+
+      revealItems.forEach((item) => revealObserver.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add("visible"));
+    }
 
     // Falling snow
     const canvas = document.getElementById("snow");
