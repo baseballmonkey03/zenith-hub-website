@@ -199,8 +199,10 @@
 
     .game-visual {
       position: relative;
-      width: 100%;
-      height: 350px;
+      width: min(100%, 350px);
+      aspect-ratio: 1 / 1;
+      height: auto;
+      justify-self: center;
       overflow: hidden;
       border: 1px solid rgba(255,255,255,.13);
       border-radius: 9px;
@@ -213,14 +215,9 @@
       width: 100%;
       height: 100%;
       display: block;
-      object-fit: cover;
+      object-fit: contain;
       object-position: center;
-      opacity: 1;
-      transition: transform .6s ease;
-    }
-
-    .game-visual:hover img {
-      transform: scale(1.025);
+      background: #111215;
     }
 
     .image-fallback {
@@ -381,7 +378,7 @@
       }
 
       .game-visual {
-        height: 330px;
+        width: min(100%, 330px);
       }
     }
 
@@ -408,7 +405,7 @@
       }
 
       .game-visual {
-        height: 245px;
+        width: min(100%, 245px);
       }
 
       .loader-heading h2 {
@@ -471,8 +468,7 @@
             </h1>
 
             <p class="hero-description">
-              A simple, streamlined experience for Blox Fruits.
-              Everything in one place, with no unnecessary clutter.
+              Scripts for Blox Fruits.
             </p>
 
             <div class="hero-actions">
