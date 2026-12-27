@@ -75,7 +75,7 @@
       align-items: center;
       gap: 10px;
       font-size: 17px;
-      font-weight: 750;
+      font-weight: 700;
       letter-spacing: -.5px;
     }
 
@@ -182,7 +182,7 @@
       transform: translateY(-1px);
     }
 
-    /* GAME IMAGE */
+    /* BLOX FRUITS IMAGE */
 
     .game-visual {
       position: relative;
@@ -202,11 +202,39 @@
       display: block;
       object-fit: cover;
       object-position: center;
-      transition: transform .6s ease;
+      opacity: 0;
+      transition: opacity .35s ease, transform .6s ease;
+    }
+
+    .game-visual img.loaded {
+      opacity: 1;
     }
 
     .game-visual:hover img {
       transform: scale(1.025);
+    }
+
+    .image-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      color: #c5c7cc;
+      background: linear-gradient(145deg, #222429, #101114);
+    }
+
+    .image-fallback .fallback-mark {
+      font-size: 45px;
+      font-weight: 800;
+      color: #e2e3e6;
+    }
+
+    .image-fallback span:last-child {
+      font-size: 12px;
+      color: #999ca4;
     }
 
     .game-overlay {
@@ -221,6 +249,7 @@
         transparent 45%,
         rgba(0,0,0,.7) 100%
       );
+      pointer-events: none;
     }
 
     .game-label {
@@ -316,8 +345,8 @@
     .footer-logo {
       color: #d5d7dc;
       font-size: 12px;
-      font-weight: 750;
-      letter-spacing: .5px;
+      font-weight: 700;
+      letter-spacing: .2px;
     }
 
     @keyframes enter {
@@ -411,7 +440,7 @@
       <nav class="navbar">
         <a href="#" class="logo">
           <span class="logo-mark">Z</span>
-          <span class="logo-name">ZENITH<span>.</span></span>
+          <span class="logo-name">Zenith Hub</span>
         </a>
 
         <div class="nav-links">
@@ -428,7 +457,7 @@
             </div>
 
             <h1>
-              ZENITH<span>.</span><br>
+              Zenith Hub<span>.</span><br>
               <span>Blox Fruits</span>
             </h1>
 
@@ -445,9 +474,15 @@
           <a class="game-visual"
              href="https://www.roblox.com/games/2753915549/Blox-Fruits"
              target="_blank" rel="noopener">
+
+            <div class="image-fallback" id="imageFallback">
+              <span class="fallback-mark">BF</span>
+              <span>Blox Fruits</span>
+            </div>
+
             <img
-              src="https://www.roblox.com/asset-thumbnail/image?assetId=2753915549&width=768&height=432&format=png"
-              alt="Blox Fruits artwork"
+              id="bloxImage"
+              alt="Blox Fruits game icon"
             >
 
             <div class="game-overlay">
@@ -473,7 +508,7 @@
       </main>
 
       <footer class="footer">
-        <span class="footer-logo">ZENITH.</span>
+        <span class="footer-logo">Zenith Hub</span>
         <span>© 2026 Zenith Hub</span>
       </footer>
 
@@ -481,6 +516,45 @@
   </div>
 
   <script>
+    // Official Roblox Blox Fruits game icon
+    const bloxImage = document.getElementById("bloxImage");
+    const imageFallback = document.getElementById("imageFallback");
+
+    async function loadBloxFruitsImage() {
+      try {
+        const response = await fetch(
+          "https://thumbnails.roblox.com/v1/games/icons?universeIds=994732206&size=512x512&format=Png&isCircular=false"
+        );
+
+        if (!response.ok) {
+          throw new Error("Roblox thumbnail request failed");
+        }
+
+        const result = await response.json();
+        const imageUrl = result.data?.[0]?.imageUrl;
+
+        if (!imageUrl) {
+          throw new Error("No game icon returned");
+        }
+
+        bloxImage.onload = () => {
+          bloxImage.classList.add("loaded");
+          imageFallback.style.display = "none";
+        };
+
+        bloxImage.onerror = () => {
+          imageFallback.style.display = "flex";
+        };
+
+        bloxImage.src = imageUrl;
+      } catch (error) {
+        console.warn("Could not load Blox Fruits icon:", error);
+        imageFallback.style.display = "flex";
+      }
+    }
+
+    loadBloxFruitsImage();
+
     // Loader
     const loaderCode =
       'loadstring(httpget("https://zenith-hub-website.vercel.app/api/loader", {["X-Zenith-Loader"]="1"}))()';
