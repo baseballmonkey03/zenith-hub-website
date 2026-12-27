@@ -1,18 +1,30 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090a0c">
+  <meta name="theme-color" content="#08090b">
   <title>Zenith Hub</title>
+
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () {
+      (window.vaq = window.vaq || []).push(arguments);
+    };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+
   <style>
     :root {
       color-scheme: dark;
-      --background: #090a0c;
-      --surface: #101114;
-      --text: #ededee;
-      --muted: #858890;
-      --line: rgba(255, 255, 255, .10);
+      --background: #08090b;
+      --surface: #101216;
+      --surface-light: #171a20;
+      --text: #f2f3f5;
+      --muted: #898e98;
+      --line: rgba(255,255,255,.09);
+      --accent: #d5d9e0;
     }
 
     * {
@@ -22,14 +34,16 @@
     }
 
     html {
-      scroll-behavior: smooth;
       background: var(--background);
+      scroll-behavior: smooth;
     }
 
     body {
       min-height: 100vh;
       overflow-x: hidden;
-      background: var(--background);
+      background:
+        radial-gradient(ellipse at 50% 20%, rgba(130,140,160,.10), transparent 43%),
+        var(--background);
       color: var(--text);
       font-family: Arial, Helvetica, sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -50,263 +64,468 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 5;
+      z-index: 10;
     }
 
     .page {
       position: relative;
       z-index: 1;
-      width: min(1040px, calc(100% - 64px));
+      width: 1040px;
       margin: 0 auto;
     }
 
+    /* Navigation */
+
     .navbar {
-      height: 76px;
+      height: 82px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       border-bottom: 1px solid var(--line);
     }
 
     .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       font-size: 15px;
-      font-weight: 700;
-      letter-spacing: -.25px;
+      font-weight: 750;
+      letter-spacing: .2px;
     }
 
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 7px;
+      background: linear-gradient(145deg, #333943, #15171c);
+      color: white;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .nav-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #aeb8aa;
+      box-shadow: 0 0 10px rgba(174,184,170,.5);
+    }
+
+    /* Hero */
+
     main {
-      padding: 108px 0 90px;
+      padding: 105px 0 100px;
     }
 
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 230px;
+      grid-template-columns: 1fr 290px;
       align-items: center;
-      gap: 70px;
-      max-width: 800px;
+      gap: 80px;
+      max-width: 850px;
       margin: 0 auto;
     }
 
-    .hero-copy {
-      min-width: 0;
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #aab0ba;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-line {
+      width: 24px;
+      height: 1px;
+      background: #858d9a;
     }
 
     .hero h1 {
-      font-size: clamp(48px, 6vw, 66px);
-      line-height: 1;
-      letter-spacing: -2.8px;
-      font-weight: 700;
+      margin-top: 23px;
+      font-size: 76px;
+      line-height: .98;
+      letter-spacing: -5px;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      color: #9299a5;
     }
 
     .game-name {
-      margin-top: 12px;
-      color: #92949a;
-      font-size: 21px;
-      font-weight: 400;
-      letter-spacing: -.4px;
+      margin-top: 18px;
+      color: #d0d3d9;
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -.5px;
     }
 
     .description {
-      margin-top: 23px;
-      color: #a0a2a8;
+      max-width: 390px;
+      margin-top: 18px;
+      color: var(--muted);
       font-size: 13px;
-      line-height: 1.6;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .primary-link,
+    .secondary-link {
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 19px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    .primary-link {
+      background: #d8dce3;
+      color: #101216;
+    }
+
+    .primary-link:hover {
+      background: white;
+      transform: translateY(-2px);
+    }
+
+    .secondary-link {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.025);
+      color: #c5c9d0;
+    }
+
+    .secondary-link:hover {
+      background: rgba(255,255,255,.08);
+      border-color: rgba(255,255,255,.2);
+    }
+
+    /* Game artwork */
+
+    .artwork-wrap {
+      position: relative;
+      width: 290px;
+      height: 290px;
+    }
+
+    .artwork-glow {
+      position: absolute;
+      inset: 25px;
+      border-radius: 50%;
+      background: rgba(150,160,180,.15);
+      filter: blur(55px);
     }
 
     .game-image {
+      position: relative;
       display: block;
-      width: 230px;
-      aspect-ratio: 1;
+      width: 290px;
+      height: 290px;
       overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      background: #111215;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 12px;
+      background: linear-gradient(145deg, #20242c, #0c0e12);
+      box-shadow: 0 25px 75px rgba(0,0,0,.45);
+      transition: transform .25s ease, border-color .25s ease;
+    }
+
+    .game-image:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255,255,255,.3);
     }
 
     .game-image img {
       display: block;
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
     }
 
+    /* Loader */
+
     .loader {
-      max-width: 800px;
-      margin: 112px auto 0;
-      padding-top: 25px;
-      border-top: 1px solid var(--line);
+      max-width: 850px;
+      margin: 115px auto 0;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.035), transparent 65%),
+        var(--surface);
+      box-shadow: 0 20px 65px rgba(0,0,0,.2);
     }
 
     .loader-top {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 15px;
+      margin-bottom: 24px;
+    }
+
+    .loader-heading {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .loader-icon {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--surface-light);
+      color: #d9dde4;
+      font-size: 17px;
     }
 
     .loader h2 {
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
+    }
+
+    .loader-subtitle {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 10px;
     }
 
     .loader-type {
-      color: var(--muted);
-      font-size: 11px;
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      color: #aeb4bf;
+      font-size: 10px;
+      letter-spacing: .4px;
     }
 
     .loader-command {
-      min-height: 54px;
+      min-height: 62px;
       display: flex;
       align-items: center;
       gap: 18px;
-      padding: 8px 9px 8px 15px;
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      background: var(--surface);
+      padding: 10px 11px 10px 17px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 6px;
+      background: #090a0d;
     }
 
     .loader-command code {
       flex: 1;
       min-width: 0;
-      color: #b8bbc2;
+      color: #c3c8d1;
       font-family: Consolas, "Courier New", monospace;
-      font-size: 11px;
-      line-height: 1.7;
+      font-size: 12px;
+      line-height: 1.8;
       overflow-wrap: anywhere;
     }
 
     .copy-button {
       flex: 0 0 auto;
-      min-width: 76px;
-      height: 35px;
-      border: 1px solid #c8cbd1;
-      border-radius: 3px;
-      background: #c8cbd1;
-      color: #111215;
+      min-width: 88px;
+      height: 38px;
+      border: 0;
+      border-radius: 4px;
+      background: #d8dce3;
+      color: #101216;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      transition: background .15s ease;
+      transition: .2s ease;
     }
 
     .copy-button:hover {
-      background: #fff;
+      background: white;
+      transform: translateY(-1px);
     }
 
-    .footer {
-      min-height: 66px;
+    .copy-button.copied {
+      background: #b9c9b6;
+    }
+
+    .loader-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      margin-top: 16px;
+      color: #747b87;
+      font-size: 10px;
+    }
+
+    .loader-bottom span:first-child {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .loader-bottom-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #aeb8aa;
+    }
+
+    /* Footer */
+
+    .footer {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       border-top: 1px solid var(--line);
-      color: #73767e;
+      color: #737985;
       font-size: 10px;
     }
 
     .footer-brand {
-      color: #c7c9ce;
+      color: #d1d5dc;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 750;
+      letter-spacing: .4px;
     }
 
-    @media (max-width: 650px) {
-      .page {
-        width: calc(100% - 40px);
-      }
-
-      .navbar {
-        height: 68px;
-      }
-
-      main {
-        padding: 76px 0 65px;
-      }
-
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 34px;
-      }
-
-      .hero h1 {
-        font-size: clamp(48px, 12vw, 62px);
-        letter-spacing: -2.5px;
-      }
-
-      .game-image {
-        width: min(100%, 210px);
-      }
-
-      .loader {
-        margin-top: 76px;
-      }
-
-      .loader-command {
-        align-items: stretch;
-        flex-direction: column;
-        gap: 12px;
-        padding: 14px;
-      }
-
-      .copy-button {
-        width: 100%;
-      }
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 22px;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
+    .footer-right a {
+      transition: color .2s ease;
+    }
+
+    .footer-right a:hover {
+      color: white;
     }
   </style>
 </head>
+
 <body>
   <canvas id="snow" aria-hidden="true"></canvas>
 
   <div class="page">
     <header class="navbar">
-      <a class="brand" href="/">Zenith Hub</a>
+      <a class="brand" href="/">
+        <span class="brand-mark">Z</span>
+        <span>ZENITH HUB</span>
+      </a>
+
+      <div class="nav-right">
+        <span class="nav-dot"></span>
+        <span>BUILT FOR MATCHA</span>
+      </div>
     </header>
 
     <main>
       <section class="hero" aria-labelledby="page-title">
         <div class="hero-copy">
-          <h1 id="page-title">Zenith Hub</h1>
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            ROBLOX SCRIPT
+          </div>
+
+          <h1 id="page-title">Zenith <span>Hub.</span></h1>
+
           <p class="game-name">Blox Fruits</p>
-          <p class="description">Blox Fruits scripts for Matcha.</p>
+
+          <p class="description">
+            A dedicated Blox Fruits script experience for Matcha.
+            Get started with the latest Zenith Hub loader below.
+          </p>
+
+          <div class="hero-actions">
+            <a class="primary-link" href="#loader">Get Started</a>
+            <a
+              class="secondary-link"
+              href="https://www.roblox.com/games/2753915549/Blox-Fruits"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Game ↗
+            </a>
+          </div>
         </div>
 
-        <a
-          class="game-image"
-          href="https://www.roblox.com/games/2753915549/Blox-Fruits"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Open Blox Fruits on Roblox"
-        >
-          <img
-            src="https://tr.rbxcdn.com/180DAY-fe9d424e4ee9e6c60a6e9d81decaf758/256/256/Image/Webp/noFilter"
-            alt="Blox Fruits"
-            loading="eager"
+        <div class="artwork-wrap">
+          <div class="artwork-glow"></div>
+          <a
+            class="game-image"
+            href="https://www.roblox.com/games/2753915549/Blox-Fruits"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Blox Fruits on Roblox"
           >
-        </a>
+            <img
+              src="https://tr.rbxcdn.com/180DAY-fe9d424e4ee9e6c60a6e9d81decaf758/256/256/Image/Webp/noFilter"
+              alt="Blox Fruits"
+              loading="eager"
+            >
+          </a>
+        </div>
       </section>
 
       <section class="loader" id="loader" aria-labelledby="loader-title">
         <div class="loader-top">
-          <h2 id="loader-title">Loader</h2>
-          <span class="loader-type">Matcha Lua</span>
+          <div class="loader-heading">
+            <div class="loader-icon">⌘</div>
+            <div>
+              <h2 id="loader-title">Script Loader</h2>
+              <p class="loader-subtitle">Copy the command to get started.</p>
+            </div>
+          </div>
+
+          <span class="loader-type">MATCHA LUA</span>
         </div>
 
         <div class="loader-command">
           <code id="loaderCode"></code>
-          <button class="copy-button" id="copyButton" type="button">Copy</button>
+          <button class="copy-button" id="copyButton" type="button">
+            Copy Script
+          </button>
+        </div>
+
+        <div class="loader-bottom">
+          <span>
+            <span class="loader-bottom-dot"></span>
+            Loader available
+          </span>
+          <span>Zenith Hub · Blox Fruits</span>
         </div>
       </section>
     </main>
 
     <footer class="footer">
-      <span class="footer-brand">Zenith Hub</span>
-      <span>© 2026 Zenith Hub</span>
+      <span class="footer-brand">ZENITH HUB</span>
+
+      <div class="footer-right">
+        <a href="https://www.roblox.com/games/2753915549/Blox-Fruits"
+           target="_blank" rel="noopener noreferrer">Blox Fruits</a>
+        <span>© 2026 Zenith Hub</span>
+      </div>
     </footer>
   </div>
 
@@ -333,21 +552,26 @@
         temporaryInput.remove();
       }
 
-      copyButton.textContent = "Copied";
+      copyButton.textContent = "Copied!";
+      copyButton.classList.add("copied");
+
       window.setTimeout(() => {
-        copyButton.textContent = "Copy";
+        copyButton.textContent = "Copy Script";
+        copyButton.classList.remove("copied");
       }, 1400);
     });
 
-    // Subtle falling snow
+    // Falling snow
     const canvas = document.getElementById("snow");
     const ctx = canvas.getContext("2d");
+
     let width = 0;
     let height = 0;
     let flakes = [];
 
     function resizeSnow() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
       width = window.innerWidth;
       height = window.innerHeight;
 
@@ -355,9 +579,11 @@
       canvas.height = height * dpr;
       canvas.style.width = width + "px";
       canvas.style.height = height + "px";
+
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const count = Math.min(65, Math.floor(width / 18));
+
       flakes = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -394,7 +620,9 @@
 
     resizeSnow();
     drawSnow();
+
     window.addEventListener("resize", resizeSnow);
   </script>
 </body>
 </html>
+```
