@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090a0c">
+  <meta name="theme-color" content="#0b0b0c">
   <title>Zenith Hub</title>
 
   <style>
@@ -17,75 +17,43 @@
     :root {
       --mouse-x: 50vw;
       --mouse-y: 50vh;
-      --silver: #d9dce2;
-      --muted: #858a94;
-      --line: rgba(210, 218, 230, .11);
-      --panel: rgba(19, 20, 23, .82);
+      --bg: #0b0b0c;
+      --surface: #111214;
+      --border: #242529;
+      --text: #f1f1f2;
+      --muted: #929398;
+      --silver: #c9cbd0;
     }
 
     html {
-      background: #090a0c;
       scroll-behavior: smooth;
+      background: var(--bg);
     }
 
     body {
       min-height: 100vh;
-      overflow-x: hidden;
-      color: #e9eaed;
-      background:
-        radial-gradient(ellipse at 50% 30%, #191b20 0%, #101114 48%, #090a0c 100%);
+      color: var(--text);
+      background: var(--bg);
       font-family: Inter, "Segoe UI", Arial, sans-serif;
-      position: relative;
-      isolation: isolate;
+      overflow-x: hidden;
     }
 
-    .background {
-      position: fixed;
-      inset: 0;
-      z-index: -5;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at 50% 40%, rgba(190, 198, 211, .055), transparent 65%);
-    }
-
-    .grid {
-      position: fixed;
-      inset: 0;
-      z-index: -4;
-      pointer-events: none;
-      opacity: .065;
-      background-image:
-        linear-gradient(rgba(200, 210, 225, .07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(200, 210, 225, .07) 1px, transparent 1px);
-      background-size: 65px 65px;
-      mask-image: radial-gradient(ellipse at center, black, transparent 85%);
-    }
-
-    .ambient {
-      position: fixed;
-      width: 750px;
-      height: 600px;
-      left: 50%;
-      top: 38%;
-      transform: translate(-50%, -50%);
-      z-index: -3;
-      pointer-events: none;
-      background: radial-gradient(ellipse, rgba(185, 195, 210, .065), transparent 70%);
-      filter: blur(45px);
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
     .cursor-light {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: 0;
       pointer-events: none;
-      background: radial-gradient(
-        460px circle at var(--mouse-x) var(--mouse-y),
-        rgba(210, 222, 240, .10),
-        rgba(170, 185, 210, .035) 35%,
-        transparent 72%
-      );
       opacity: 0;
+      background: radial-gradient(
+        500px circle at var(--mouse-x) var(--mouse-y),
+        rgba(210, 215, 225, .065),
+        transparent 75%
+      );
       transition: opacity .3s ease;
     }
 
@@ -93,734 +61,433 @@
       opacity: 1;
     }
 
-    .cursor-core {
-      position: fixed;
-      width: 260px;
-      height: 260px;
-      left: 0;
-      top: 0;
-      z-index: -1;
-      pointer-events: none;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(230, 237, 248, .07), transparent 70%);
-      transform: translate(-50%, -50%);
-      filter: blur(15px);
-      opacity: 0;
-      transition: opacity .3s ease;
+    .site {
+      position: relative;
+      z-index: 1;
     }
 
-    body.cursor-active .cursor-core {
-      opacity: 1;
-    }
-
-    .page {
-      width: min(1160px, calc(100% - 64px));
+    .container {
+      width: min(1280px, calc(100% - 100px));
       margin: 0 auto;
     }
 
     /* NAVIGATION */
 
     .navbar {
-      height: 86px;
+      height: 94px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(220, 225, 235, .075);
+      border-bottom: 1px solid rgba(255,255,255,.075);
     }
 
-    .nav-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: #e8e9ed;
-      font-size: 15px;
+    .logo {
+      font-size: 21px;
       font-weight: 800;
-      letter-spacing: 1.3px;
-      text-decoration: none;
+      letter-spacing: -1px;
     }
 
-    .nav-symbol {
-      width: 32px;
-      height: 32px;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(220, 225, 235, .2);
-      border-radius: 9px;
-      background: linear-gradient(145deg, #34373e, #151619);
-      color: #e7e9ee;
-      font-size: 18px;
-      font-weight: 800;
+    .logo span {
+      color: #85878d;
     }
 
-    .nav-right {
+    .nav-links {
       display: flex;
       align-items: center;
-      gap: 25px;
+      gap: 38px;
     }
 
-    .nav-link {
-      color: #9297a0;
-      font-size: 12px;
-      text-decoration: none;
-      transition: color .2s ease;
+    .nav-links a {
+      color: #a2a3a8;
+      font-size: 14px;
+      transition: color .2s;
     }
 
-    .nav-link:hover {
-      color: #fff;
+    .nav-links a:hover {
+      color: white;
     }
 
-    .nav-status {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border: 1px solid var(--line);
-      border-radius: 30px;
-      background: rgba(255, 255, 255, .025);
-      color: #b7bbc3;
-      font-size: 11px;
+    .nav-button {
+      padding: 11px 19px;
+      border: 1px solid #44464b;
+      border-radius: 5px;
+      color: #e8e9eb !important;
+      transition: background .2s, border-color .2s;
     }
 
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #a9b8a7;
-      box-shadow: 0 0 10px rgba(170, 205, 160, .5);
+    .nav-button:hover {
+      background: #202124;
+      border-color: #777980;
     }
 
     /* HERO */
 
     .hero {
-      min-height: 570px;
-      display: grid;
-      grid-template-columns: 1.05fr .95fr;
-      align-items: center;
-      gap: 65px;
-      padding: 70px 0 65px;
+      min-height: 650px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 100px 0 110px;
     }
 
-    .hero-content {
-      animation: rise .8s ease both;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: #aeb3bd;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 2.2px;
+    .hero-label {
+      color: #999ba1;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
-      margin-bottom: 25px;
-    }
-
-    .eyebrow-line {
-      width: 25px;
-      height: 1px;
-      background: #aeb4bf;
+      margin-bottom: 28px;
     }
 
     .hero h1 {
-      max-width: 580px;
-      color: transparent;
-      background: linear-gradient(180deg, #fff 0%, #c7cbd3 48%, #747b87 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      font-size: clamp(54px, 7vw, 82px);
-      line-height: .99;
-      font-weight: 800;
-      letter-spacing: -5px;
+      max-width: 850px;
+      font-size: clamp(76px, 10vw, 126px);
+      line-height: .95;
+      letter-spacing: -8px;
+      font-weight: 750;
+      color: #f1f1f2;
     }
 
     .hero h1 span {
-      display: block;
-      color: #858b96;
-      font-weight: 500;
+      color: #777980;
     }
 
     .hero-description {
-      max-width: 425px;
-      margin-top: 25px;
-      color: #9297a1;
-      font-size: 14px;
-      line-height: 1.9;
+      max-width: 510px;
+      margin-top: 34px;
+      color: #999ba2;
+      font-size: 17px;
+      line-height: 1.8;
     }
 
     .hero-actions {
       display: flex;
       align-items: center;
-      gap: 22px;
-      margin-top: 35px;
+      gap: 30px;
+      margin-top: 43px;
     }
 
     .primary-button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 45px;
-      padding: 0 22px;
-      border: 1px solid rgba(255, 255, 255, .3);
-      border-radius: 8px;
-      background: linear-gradient(180deg, #e1e3e8, #aeb3bd);
-      color: #111216;
-      font-size: 12px;
-      font-weight: 750;
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform .2s, filter .2s, box-shadow .2s;
+      min-height: 52px;
+      padding: 0 27px;
+      border: 1px solid #d3d4d7;
+      border-radius: 5px;
+      background: #d3d4d7;
+      color: #111214;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background .2s, transform .2s;
     }
 
     .primary-button:hover {
+      background: #fff;
       transform: translateY(-2px);
-      filter: brightness(1.08);
-      box-shadow: 0 8px 28px rgba(200, 210, 225, .12);
     }
 
-    .secondary-link {
-      color: #a6abb5;
-      font-size: 12px;
-      text-decoration: none;
+    .text-link {
+      color: #a5a6ab;
+      font-size: 14px;
       transition: color .2s;
     }
 
-    .secondary-link:hover {
+    .text-link:hover {
       color: white;
-    }
-
-    /* VISUAL PANEL */
-
-    .visual-panel {
-      position: relative;
-      min-height: 360px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid rgba(210, 218, 230, .12);
-      border-radius: 18px;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 50% 42%, rgba(190, 200, 215, .11), transparent 60%),
-        linear-gradient(145deg, rgba(35, 37, 42, .8), rgba(14, 15, 18, .9));
-      box-shadow: 0 35px 90px rgba(0, 0, 0, .35);
-      animation: rise .9s .12s ease both;
-    }
-
-    .visual-panel::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      opacity: .17;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, .08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, .08) 1px, transparent 1px);
-      background-size: 35px 35px;
-      mask-image: radial-gradient(ellipse at center, black, transparent 75%);
-    }
-
-    .visual-orbit {
-      position: absolute;
-      width: 260px;
-      height: 260px;
-      border: 1px solid rgba(220, 225, 235, .12);
-      border-radius: 50%;
-      transform: rotate(-25deg) scaleY(.65);
-    }
-
-    .visual-orbit.second {
-      width: 340px;
-      height: 340px;
-      transform: rotate(55deg) scaleY(.65);
-      border-color: rgba(220, 225, 235, .07);
-    }
-
-    .visual-mark {
-      position: relative;
-      z-index: 1;
-      width: 116px;
-      height: 116px;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(235, 239, 247, .28);
-      border-radius: 28px;
-      background: linear-gradient(145deg, rgba(255,255,255,.17), rgba(255,255,255,.025));
-      box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.2),
-        0 20px 65px rgba(0,0,0,.4),
-        0 0 70px rgba(200,210,225,.08);
-      transform: rotate(-8deg);
-    }
-
-    .visual-mark span {
-      color: transparent;
-      background: linear-gradient(145deg, #fff, #858c99);
-      -webkit-background-clip: text;
-      background-clip: text;
-      font-size: 75px;
-      line-height: 1;
-      font-weight: 850;
-      letter-spacing: -9px;
-      padding-right: 8px;
-      transform: rotate(8deg);
-    }
-
-    .visual-label {
-      position: absolute;
-      left: 22px;
-      bottom: 20px;
-      color: #8d929d;
-      font-size: 10px;
-      letter-spacing: 1.5px;
-    }
-
-    .visual-version {
-      position: absolute;
-      right: 22px;
-      bottom: 20px;
-      color: #777d87;
-      font-family: Consolas, monospace;
-      font-size: 10px;
     }
 
     /* LOADER */
 
     .loader-section {
-      padding: 35px 0 75px;
-      border-top: 1px solid rgba(220, 225, 235, .075);
+      padding: 70px 0 110px;
+      border-top: 1px solid rgba(255,255,255,.075);
     }
 
-    .section-heading {
+    .section-top {
       display: flex;
-      align-items: end;
       justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 23px;
+      align-items: end;
+      margin-bottom: 30px;
     }
 
-    .section-kicker {
-      color: #858b96;
-      font-size: 10px;
-      font-weight: 700;
+    .section-label {
+      color: #85878d;
+      font-size: 12px;
+      font-weight: 600;
       letter-spacing: 2px;
       text-transform: uppercase;
-      margin-bottom: 9px;
+      margin-bottom: 13px;
     }
 
-    .section-heading h2 {
-      color: #e5e7eb;
-      font-size: 23px;
+    .section-top h2 {
+      font-size: 34px;
       font-weight: 650;
-      letter-spacing: -.7px;
+      letter-spacing: -1.2px;
     }
 
-    .section-note {
-      color: #737984;
-      font-size: 11px;
+    .section-description {
+      color: #85878d;
+      font-size: 14px;
     }
 
     .loader-card {
-      display: grid;
-      grid-template-columns: 1fr 170px;
-      gap: 20px;
-      padding: 22px;
-      border: 1px solid rgba(190, 198, 211, .13);
-      border-radius: 13px;
-      background: var(--panel);
-      box-shadow: 0 20px 70px rgba(0, 0, 0, .25);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
     }
 
-    .loader-info {
-      min-width: 0;
-    }
-
-    .loader-top {
+    .loader-card-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      align-items: center;
+      margin-bottom: 19px;
     }
 
-    .loader-title {
-      color: #e2e4e9;
-      font-size: 13px;
+    .loader-name {
+      font-size: 16px;
       font-weight: 650;
     }
 
-    .loader-tag {
-      color: #969ca6;
-      font-size: 10px;
+    .loader-type {
+      color: #85878d;
+      font-size: 12px;
+      letter-spacing: 1px;
     }
 
     .code-box {
-      min-height: 53px;
+      min-height: 65px;
       display: flex;
       align-items: center;
-      padding: 13px 14px;
+      padding: 17px 19px;
+      border: 1px solid #292a2e;
+      border-radius: 4px;
+      background: #0b0c0e;
       overflow: hidden;
-      border: 1px solid rgba(190, 198, 211, .09);
-      border-radius: 8px;
-      background: rgba(0, 0, 0, .3);
     }
 
     .code-box code {
-      color: #aeb5c0;
+      color: #b6b8bf;
       font-family: Consolas, "Courier New", monospace;
-      font-size: 11px;
+      font-size: 13px;
       line-height: 1.7;
       overflow-wrap: anywhere;
     }
 
-    .copy-button {
-      min-height: 53px;
-      align-self: end;
-      border: 1px solid rgba(225, 230, 240, .25);
-      border-radius: 8px;
-      background: linear-gradient(180deg, #d9dce2, #aeb3bd);
-      color: #111216;
-      font-size: 12px;
-      font-weight: 750;
-      cursor: pointer;
-      transition: transform .2s, filter .2s, box-shadow .2s;
-    }
-
-    .copy-button:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
-      box-shadow: 0 7px 24px rgba(190, 200, 215, .13);
-    }
-
-    .copy-button:active {
-      transform: scale(.99);
-    }
-
-    /* FEATURE CARDS */
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-      padding-bottom: 80px;
-    }
-
-    .feature-card {
-      min-height: 145px;
-      padding: 22px;
-      border: 1px solid rgba(210, 218, 230, .09);
-      border-radius: 12px;
-      background: linear-gradient(145deg, rgba(30, 32, 37, .72), rgba(15, 16, 19, .8));
-      transition: border-color .25s, transform .25s, background .25s;
-    }
-
-    .feature-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(210, 218, 230, .2);
-      background: linear-gradient(145deg, rgba(38, 40, 46, .8), rgba(17, 18, 21, .9));
-    }
-
-    .feature-number {
-      color: #737985;
-      font-family: Consolas, monospace;
-      font-size: 11px;
-      margin-bottom: 17px;
-    }
-
-    .feature-card h3 {
-      color: #dfe1e6;
-      font-size: 13px;
-      font-weight: 650;
-      margin-bottom: 8px;
-    }
-
-    .feature-card p {
-      color: #858b95;
-      font-size: 11px;
-      line-height: 1.7;
-    }
-
-    /* FOOTER */
-
-    .footer {
-      min-height: 75px;
+    .loader-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 15px;
-      border-top: 1px solid rgba(220, 225, 235, .075);
-      color: #686e78;
-      font-size: 10px;
-      letter-spacing: .3px;
+      gap: 20px;
+      margin-top: 19px;
     }
 
-    .footer-brand {
-      color: #a0a5ae;
+    .loader-note {
+      color: #777980;
+      font-size: 12px;
+    }
+
+    .copy-button {
+      min-width: 145px;
+      min-height: 45px;
+      padding: 0 20px;
+      border: 1px solid #d3d4d7;
+      border-radius: 4px;
+      background: #d3d4d7;
+      color: #111214;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .copy-button:hover {
+      background: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* BOTTOM STRIP */
+
+    .bottom-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 0;
+      border-top: 1px solid rgba(255,255,255,.075);
+      color: #777980;
+      font-size: 12px;
+    }
+
+    .bottom-brand {
+      color: #d5d6d9;
       font-weight: 750;
       letter-spacing: 1px;
     }
 
-    @keyframes rise {
-      from {
-        opacity: 0;
-        transform: translateY(15px);
+    @media (max-width: 700px) {
+      .container {
+        width: calc(100% - 40px);
       }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
 
-    @media (max-width: 800px) {
+      .navbar {
+        height: 76px;
+      }
+
+      .nav-links {
+        gap: 15px;
+      }
+
+      .nav-links a:not(.nav-button) {
+        display: none;
+      }
+
       .hero {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        padding: 70px 0 55px;
-      }
-
-      .hero-content {
-        text-align: center;
+        min-height: 570px;
+        padding: 80px 0;
       }
 
       .hero h1 {
-        margin: 0 auto;
+        font-size: clamp(64px, 14vw, 90px);
+        letter-spacing: -5px;
       }
 
       .hero-description {
-        margin-left: auto;
-        margin-right: auto;
+        font-size: 15px;
       }
 
-      .eyebrow,
-      .hero-actions {
-        justify-content: center;
+      .section-top {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
       }
 
-      .visual-panel {
-        min-height: 300px;
+      .section-top h2 {
+        font-size: 29px;
       }
 
       .loader-card {
-        grid-template-columns: 1fr;
+        padding: 19px;
+      }
+
+      .loader-bottom {
+        align-items: stretch;
+        flex-direction: column;
       }
 
       .copy-button {
         width: 100%;
       }
-    }
 
-    @media (max-width: 600px) {
-      .page {
-        width: calc(100% - 34px);
-      }
-
-      .navbar {
-        height: 72px;
-      }
-
-      .nav-right {
-        gap: 12px;
-      }
-
-      .nav-link {
-        display: none;
-      }
-
-      .hero {
-        min-height: auto;
-        padding: 75px 0 55px;
-      }
-
-      .hero h1 {
-        font-size: 59px;
-        letter-spacing: -3.5px;
-      }
-
-      .hero-description {
-        font-size: 13px;
-      }
-
-      .visual-panel {
-        min-height: 260px;
-      }
-
-      .section-heading {
-        align-items: start;
-        flex-direction: column;
-      }
-
-      .features {
-        grid-template-columns: 1fr;
-        gap: 11px;
-        padding-bottom: 55px;
-      }
-
-      .feature-card {
-        min-height: 120px;
-      }
-
-      .footer {
-        flex-direction: column;
-        justify-content: center;
-        padding: 20px 0;
-        text-align: center;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
+      .bottom-strip {
+        gap: 15px;
+        flex-wrap: wrap;
       }
     }
   </style>
 </head>
 
 <body>
-  <div class="background"></div>
-  <div class="grid"></div>
-  <div class="ambient"></div>
   <div class="cursor-light"></div>
-  <div class="cursor-core" id="cursorCore"></div>
 
-  <div class="page">
+  <div class="site">
+    <div class="container">
 
-    <nav class="navbar">
-      <a class="nav-brand" href="#">
-        <span class="nav-symbol">Z</span>
-        ZENITH
-      </a>
+      <nav class="navbar">
+        <a href="#" class="logo">ZENITH<span>.</span></a>
 
-      <div class="nav-right">
-        <a class="nav-link" href="#loader">Loader</a>
-        <a class="nav-link" href="#features">Features</a>
-
-        <div class="nav-status">
-          <span class="status-dot"></span>
-          System online
+        <div class="nav-links">
+          <a href="#loader">Loader</a>
+          <a href="#about">About</a>
+          <a href="#loader" class="nav-button">Get started</a>
         </div>
-      </div>
-    </nav>
+      </nav>
 
-    <main>
-      <section class="hero">
-        <div class="hero-content">
-          <div class="eyebrow">
-            <span class="eyebrow-line"></span>
-            MATCHA EXPERIENCE
-          </div>
+      <main>
+        <section class="hero" id="about">
+          <div class="hero-label">THE ZENITH EXPERIENCE</div>
 
           <h1>
-            ZENITH.
-            <span>Redefined.</span>
+            Made to<br>
+            <span>stand apart.</span>
           </h1>
 
           <p class="hero-description">
-            A clean, streamlined scripting experience.
-            Everything you need, presented in one place.
+            A streamlined experience with a focus on simplicity,
+            usability, and clean design. Welcome to Zenith.
           </p>
 
           <div class="hero-actions">
-            <a class="primary-button" href="#loader">Get the loader</a>
-            <a class="secondary-link" href="#features">Explore Zenith ↗</a>
+            <a href="#loader" class="primary-button">Get the loader</a>
+            <a href="#loader" class="text-link">Explore Zenith ↗</a>
           </div>
-        </div>
+        </section>
 
-        <div class="visual-panel">
-          <div class="visual-orbit"></div>
-          <div class="visual-orbit second"></div>
+        <section class="loader-section" id="loader">
+          <div class="section-top">
+            <div>
+              <div class="section-label">Get started</div>
+              <h2>Zenith Loader</h2>
+            </div>
 
-          <div class="visual-mark">
-            <span>Z</span>
-          </div>
-
-          <div class="visual-label">ZENITH / MATCHA</div>
-          <div class="visual-version">01 — 2026</div>
-        </div>
-      </section>
-
-      <section class="loader-section" id="loader">
-        <div class="section-heading">
-          <div>
-            <div class="section-kicker">Access</div>
-            <h2>Get started with Zenith.</h2>
+            <div class="section-description">Matcha Lua</div>
           </div>
 
-          <span class="section-note">Official loader</span>
-        </div>
-
-        <div class="loader-card">
-          <div class="loader-info">
-            <div class="loader-top">
-              <span class="loader-title">Zenith Loader</span>
-              <span class="loader-tag">MATCHA LUA</span>
+          <div class="loader-card">
+            <div class="loader-card-top">
+              <div class="loader-name">Loader script</div>
+              <div class="loader-type">OFFICIAL</div>
             </div>
 
             <div class="code-box">
               <code id="loaderCode"></code>
             </div>
+
+            <div class="loader-bottom">
+              <div class="loader-note">
+                Copy the loader and use it in your supported environment.
+              </div>
+
+              <button class="copy-button" id="copyButton">
+                Copy loader
+              </button>
+            </div>
           </div>
+        </section>
+      </main>
 
-          <button class="copy-button" id="copyButton">
-            Copy loader
-          </button>
-        </div>
-      </section>
+      <footer class="bottom-strip">
+        <span class="bottom-brand">ZENITH.</span>
+        <span>© 2026 Zenith Hub</span>
+      </footer>
 
-      <section class="features" id="features">
-        <div class="feature-card">
-          <div class="feature-number">01 / ACCESS</div>
-          <h3>Simple access</h3>
-          <p>Get the loader from one convenient location.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-number">02 / INTERFACE</div>
-          <h3>Clean interface</h3>
-          <p>A focused design without unnecessary clutter.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-number">03 / DESIGN</div>
-          <h3>Built around Zenith</h3>
-          <p>A consistent look across the Zenith experience.</p>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <span class="footer-brand">ZENITH.</span>
-      <span>© 2026 Zenith Hub. All rights reserved.</span>
-    </footer>
-
+    </div>
   </div>
 
   <script>
     const loaderCode =
       'loadstring(httpget("https://zenith-hub-website.vercel.app/api/loader", {["X-Zenith-Loader"]="1"}))()';
 
-    const codeElement = document.getElementById("loaderCode");
-    const copyButton = document.getElementById("copyButton");
+    document.getElementById("loaderCode").textContent = loaderCode;
 
-    codeElement.textContent = loaderCode;
+    const copyButton = document.getElementById("copyButton");
 
     copyButton.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(loaderCode);
       } catch (error) {
-        const temporaryInput = document.createElement("textarea");
-        temporaryInput.value = loaderCode;
-        temporaryInput.style.position = "fixed";
-        temporaryInput.style.opacity = "0";
-        document.body.appendChild(temporaryInput);
-        temporaryInput.select();
+        const input = document.createElement("textarea");
+        input.value = loaderCode;
+        input.style.position = "fixed";
+        input.style.opacity = "0";
+        document.body.appendChild(input);
+        input.select();
         document.execCommand("copy");
-        temporaryInput.remove();
+        input.remove();
       }
 
-      copyButton.textContent = "Copied!";
+      copyButton.textContent = "Copied";
 
       setTimeout(() => {
         copyButton.textContent = "Copy loader";
@@ -828,8 +495,6 @@
     });
 
     const root = document.documentElement;
-    const cursorCore = document.getElementById("cursorCore");
-
     let targetX = window.innerWidth / 2;
     let targetY = window.innerHeight / 2;
     let currentX = targetX;
@@ -852,9 +517,6 @@
 
         root.style.setProperty("--mouse-x", currentX + "px");
         root.style.setProperty("--mouse-y", currentY + "px");
-
-        cursorCore.style.left = currentX + "px";
-        cursorCore.style.top = currentY + "px";
 
         requestAnimationFrame(animateCursor);
       }
