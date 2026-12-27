@@ -1,730 +1,485 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090a0e">
-<title>Zenith Hub</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --background: #090a0e;
-  --panel: rgba(19,21,27,.78);
-  --silver: #e0e4eb;
-  --silver-muted: #a1a9b6;
-  --text-muted: #818997;
-  --border: rgba(220,228,240,.13);
-  --mouse-x: 50%;
-  --mouse-y: 50%;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  min-height: 100vh;
-  overflow-x: hidden;
-  background: var(--background);
-  color: #f4f5f7;
-  font-family: Inter, sans-serif;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  isolation: isolate;
-}
-
-/* BACKGROUND */
-
-.background {
-  position: fixed;
-  inset: 0;
-  z-index: -5;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 50% 45%, #171a22 0%, #0d0f14 42%, #090a0e 80%);
-}
-
-.grid {
-  position: fixed;
-  inset: 0;
-  z-index: -4;
-  pointer-events: none;
-  opacity: .19;
-  background-image:
-    linear-gradient(rgba(200,210,225,.045) 1px, transparent 1px),
-    linear-gradient(90deg,rgba(200,210,225,.045) 1px, transparent 1px);
-  background-size: 62px 62px;
-  mask-image: radial-gradient(ellipse at center,black,transparent 82%);
-}
-
-.noise {
-  position: fixed;
-  inset: 0;
-  z-index: -3;
-  pointer-events: none;
-  opacity: .13;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
-}
-
-.ambient {
-  position: fixed;
-  width: 700px;
-  height: 700px;
-  left: 50%;
-  top: 43%;
-  transform: translate(-50%,-50%);
-  border-radius: 50%;
-  background: radial-gradient(circle,rgba(180,193,215,.085),transparent 68%);
-  filter: blur(45px);
-  pointer-events: none;
-  z-index: -2;
-  animation: ambientFloat 12s ease-in-out infinite alternate;
-}
-
-/* CURSOR SPOTLIGHT */
-
-.cursor-light {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(
-    460px circle at var(--mouse-x) var(--mouse-y),
-    rgba(210,222,240,.105),
-    rgba(170,185,210,.045) 32%,
-    transparent 70%
-  );
-  opacity: 0;
-  transition: opacity .35s ease;
-}
-
-body.cursor-active .cursor-light {
-  opacity: 1;
-}
-
-.cursor-core {
-  position: fixed;
-  width: 260px;
-  height: 260px;
-  left: 0;
-  top: 0;
-  z-index: -1;
-  pointer-events: none;
-  border-radius: 50%;
-  background: radial-gradient(circle,rgba(230,237,248,.075),transparent 70%);
-  transform: translate(-50%,-50%);
-  filter: blur(15px);
-  opacity: 0;
-  transition: opacity .35s ease;
-}
-
-body.cursor-active .cursor-core {
-  opacity: 1;
-}
-
-/* HEADER */
-
-header {
-  width: 100%;
-  height: 82px;
-  padding: 0 8%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid rgba(255,255,255,.075);
-  background: rgba(9,10,14,.58);
-  backdrop-filter: blur(22px);
-  position: relative;
-  z-index: 5;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brand-symbol {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(220,228,240,.24);
-  border-radius: 10px;
-  background: linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.025));
-  box-shadow: inset 0 1px rgba(255,255,255,.12);
-}
-
-.brand-symbol svg {
-  width: 19px;
-  height: 19px;
-  stroke: #dce2eb;
-  fill: none;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.brand-name {
-  color: #e9ecf1;
-  font-size: 17px;
-  font-weight: 900;
-  letter-spacing: 2.5px;
-}
-
-.brand-name span {
-  color: #8c95a4;
-}
-
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-}
-
-.header-label {
-  font-family: "DM Mono", monospace;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  color: #89919e;
-}
-
-.header-divider {
-  height: 18px;
-  width: 1px;
-  background: rgba(255,255,255,.13);
-}
-
-.release-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: "DM Mono", monospace;
-  font-size: 10px;
-  letter-spacing: 1px;
-  color: #b7c0ce;
-}
-
-.release-dot {
-  width: 6px;
-  height: 6px;
-  background: #cbd4e0;
-  border-radius: 50%;
-  box-shadow: 0 0 12px rgba(220,230,245,.8);
-}
-
-/* MAIN */
-
-main {
-  flex: 1;
-  width: 100%;
-  min-height: 620px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 75px 22px 95px;
-}
-
-.hero {
-  width: 100%;
-  max-width: 590px;
-  position: relative;
-  text-align: center;
-  animation: heroEnter 1s cubic-bezier(.2,.7,.2,1) both;
-}
-
-/* EMBLEM */
-
-.emblem-wrap {
-  width: 88px;
-  height: 88px;
-  margin: 0 auto 29px;
-  position: relative;
-  display: grid;
-  place-items: center;
-}
-
-.emblem-ring {
-  position: absolute;
-  inset: 0;
-  border: 1px solid rgba(220,230,245,.19);
-  border-radius: 26px;
-  transform: rotate(45deg);
-  background: linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.012));
-  box-shadow:
-    0 0 45px rgba(200,215,240,.065),
-    inset 0 1px rgba(255,255,255,.16);
-}
-
-.emblem-ring::after {
-  content: "";
-  position: absolute;
-  inset: 7px;
-  border: 1px solid rgba(220,230,245,.12);
-  border-radius: 19px;
-}
-
-.emblem {
-  position: relative;
-  z-index: 1;
-  width: 45px;
-  height: 45px;
-  filter: drop-shadow(0 0 12px rgba(220,230,245,.22));
-}
-
-.emblem svg {
-  width: 100%;
-  height: 100%;
-  stroke: #e5e9f0;
-  fill: none;
-  stroke-width: 1.45;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* TITLES */
-
-.eyebrow {
-  color: #929baa;
-  font-family: "DM Mono", monospace;
-  font-size: 10px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  margin-bottom: 15px;
-}
-
-h1 {
-  font-size: clamp(39px,7vw,61px);
-  line-height: 1.08;
-  font-weight: 800;
-  letter-spacing: -3.4px;
-  color: #f0f2f6;
-}
-
-h1 span {
-  background: linear-gradient(
-    110deg,
-    #ffffff 0%,
-    #b5bdc9 24%,
-    #f5f7fa 48%,
-    #8993a2 74%,
-    #e2e6ed 100%
-  );
-  background-size: 220% auto;
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  animation: chromeFlow 9s linear infinite;
-}
-
-.description {
-  max-width: 395px;
-  margin: 19px auto 32px;
-  color: #929aa8;
-  font-size: 13px;
-  line-height: 1.9;
-  font-weight: 400;
-}
-
-/* MAIN GLASS PANEL */
-
-.loader-panel {
-  width: 100%;
-  max-width: 410px;
-  margin: 0 auto;
-  padding: 23px;
-  position: relative;
-  border: 1px solid rgba(220,228,240,.14);
-  border-radius: 15px;
-  background: linear-gradient(
-    145deg,
-    rgba(255,255,255,.065),
-    rgba(255,255,255,.018) 55%,
-    rgba(255,255,255,.035)
-  );
-  box-shadow:
-    0 25px 75px rgba(0,0,0,.32),
-    inset 0 1px rgba(255,255,255,.08);
-  backdrop-filter: blur(18px);
-  overflow: hidden;
-}
-
-.loader-panel::before {
-  content: "";
-  position: absolute;
-  width: 170px;
-  height: 1px;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  background: linear-gradient(90deg,transparent,#dfe5ef,transparent);
-  opacity: .65;
-}
-
-.panel-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
-
-.panel-title {
-  font-family: "DM Mono", monospace;
-  font-size: 10px;
-  letter-spacing: 1.6px;
-  color: #aeb7c5;
-}
-
-.panel-version {
-  color: #77818f;
-  font-family: "DM Mono", monospace;
-  font-size: 9px;
-  letter-spacing: 1px;
-}
-
-.copy-button {
-  width: 100%;
-  min-height: 48px;
-  padding: 0 20px;
-  border: 1px solid rgba(255,255,255,.45);
-  border-radius: 8px;
-  background: linear-gradient(110deg,#e8ebf0,#b8c0cc 52%,#e0e4ea);
-  color: #15181e;
-  font-family: Inter, sans-serif;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.7px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 11px;
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
-  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
-  box-shadow: 0 5px 25px rgba(190,205,225,.10);
-}
-
-.copy-button::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 65%;
-  height: 100%;
-  transform: skewX(-22deg);
-  background: linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
-  transition: left .65s ease;
-}
-
-.copy-button:hover::before {
-  left: 150%;
-}
-
-.copy-button:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.06);
-  box-shadow: 0 9px 32px rgba(205,215,230,.2);
-}
-
-.copy-button:active {
-  transform: translateY(0);
-}
-
-.copy-icon {
-  width: 16px;
-  height: 16px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.panel-bottom {
-  margin-top: 17px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  color: #737c89;
-  font-family: "DM Mono", monospace;
-  font-size: 9px;
-  letter-spacing: .6px;
-}
-
-.panel-bottom svg {
-  width: 12px;
-  height: 12px;
-  stroke: #9da8b7;
-  fill: none;
-  stroke-width: 1.5;
-}
-
-#status {
-  min-height: 18px;
-  margin-top: 14px;
-  color: #c8d0dc;
-  font-size: 11px;
-}
-
-/* LOWER DECORATION */
-
-.hero-line {
-  width: 100px;
-  height: 1px;
-  margin: 35px auto 0;
-  background: linear-gradient(90deg,transparent,#8994a4,transparent);
-  opacity: .55;
-}
-
-/* FOOTER */
-
-footer {
-  min-height: 68px;
-  padding: 20px 8%;
-  border-top: 1px solid rgba(255,255,255,.075);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  background: rgba(9,10,14,.55);
-  backdrop-filter: blur(16px);
-}
-
-.footer-left,
-.footer-right {
-  color: #727b88;
-  font-family: "DM Mono", monospace;
-  font-size: 9px;
-  letter-spacing: 1.4px;
-}
-
-.footer-right {
-  color: #929baa;
-}
-
-/* ANIMATIONS */
-
-@keyframes heroEnter {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes chromeFlow {
-  to { background-position: 220% center; }
-}
-
-@keyframes ambientFloat {
-  from { transform: translate(-50%,-48%) scale(.94); }
-  to { transform: translate(-50%,-52%) scale(1.07); }
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 650px) {
-  header {
-    height: 70px;
-    padding: 0 6%;
-  }
-
-  .header-label,
-  .header-divider {
-    display: none;
-  }
-
-  main {
-    min-height: 570px;
-    padding: 65px 20px 75px;
-  }
-
-  h1 {
-    font-size: clamp(37px,10vw,52px);
-    letter-spacing: -2.5px;
-  }
-
-  .description {
-    font-size: 12px;
-    max-width: 330px;
-  }
-
-  .loader-panel {
-    padding: 19px;
-  }
-
-  footer {
-    padding: 19px 6%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090b">
+  <title>Zenith Hub</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --mouse-x: 50vw;
+      --mouse-y: 50vh;
+      --text: #e8e9ec;
+      --muted: #858991;
+      --silver: #c8cbd1;
+      --panel: rgba(20, 21, 24, 0.78);
+    }
+
+    html {
+      min-height: 100%;
+      background: #08090b;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% 42%, #17191d 0%, #0d0e11 48%, #08090b 100%);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .background {
+      position: fixed;
+      inset: 0;
+      z-index: -5;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 45%,
+          rgba(190, 198, 211, 0.055),
+          transparent 55%);
+    }
+
+    .grid {
+      position: fixed;
+      inset: 0;
+      z-index: -4;
+      pointer-events: none;
+      opacity: 0.07;
+      background-image:
+        linear-gradient(rgba(200, 210, 225, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200, 210, 225, 0.045) 1px, transparent 1px);
+      background-size: 62px 62px;
+      mask-image: radial-gradient(ellipse at center, black, transparent 82%);
+    }
+
+    .ambient {
+      position: fixed;
+      width: 680px;
+      height: 500px;
+      left: 50%;
+      top: 44%;
+      transform: translate(-50%, -50%);
+      z-index: -3;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse,
+        rgba(185, 195, 210, 0.055),
+        transparent 70%
+      );
+      filter: blur(35px);
+    }
+
+    .cursor-light {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(
+        460px circle at var(--mouse-x) var(--mouse-y),
+        rgba(210, 222, 240, 0.105),
+        rgba(170, 185, 210, 0.045) 32%,
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    body.cursor-active .cursor-light {
+      opacity: 1;
+    }
+
+    .cursor-core {
+      position: fixed;
+      width: 260px;
+      height: 260px;
+      left: 0;
+      top: 0;
+      z-index: -1;
+      pointer-events: none;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(230, 237, 248, 0.075),
+        transparent 70%
+      );
+      transform: translate(-50%, -50%);
+      filter: blur(15px);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    body.cursor-active .cursor-core {
+      opacity: 1;
+    }
+
+    .page {
+      width: min(100% - 40px, 980px);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 70px 0 35px;
+    }
+
+    .main {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: appear 0.9s ease both;
+    }
+
+    .emblem {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 24px;
+      border: 1px solid rgba(210, 216, 226, 0.2);
+      border-radius: 17px;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.11),
+        rgba(255, 255, 255, 0.025)
+      );
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.13),
+        0 12px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .emblem span {
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: -3px;
+      padding-right: 3px;
+      color: transparent;
+      background: linear-gradient(
+        135deg,
+        #ffffff 5%,
+        #aeb3bd 48%,
+        #666c77 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .brand {
+      font-size: clamp(48px, 8vw, 76px);
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -5px;
+      color: transparent;
+      background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #c7cbd2 42%,
+        #777d88 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: drop-shadow(0 8px 25px rgba(200, 210, 225, 0.08));
+    }
+
+    .description {
+      max-width: 440px;
+      margin-top: 17px;
+      color: #969ba4;
+      font-size: 14px;
+      line-height: 1.8;
+      font-weight: 400;
+      letter-spacing: 0.15px;
+    }
+
+    .loader-card {
+      width: min(100%, 490px);
+      margin-top: 42px;
+      padding: 21px;
+      text-align: left;
+      border: 1px solid rgba(190, 198, 211, 0.13);
+      border-radius: 15px;
+      background: var(--panel);
+      box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      animation: cardAppear 1s 0.15s ease both;
+    }
+
+    .card-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 15px;
+    }
+
+    .card-title {
+      color: #e1e3e8;
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: 0.2px;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #a3a8b0;
+      font-size: 11px;
+      letter-spacing: 0.35px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #aeb6aa;
+      box-shadow: 0 0 9px rgba(190, 210, 180, 0.45);
+    }
+
+    .code-box {
+      width: 100%;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      padding: 13px 14px;
+      overflow: hidden;
+      border: 1px solid rgba(190, 198, 211, 0.09);
+      border-radius: 9px;
+      background: rgba(0, 0, 0, 0.28);
+    }
+
+    .code-box code {
+      color: #aeb4bf;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 11px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+      text-align: left;
+    }
+
+    .copy-button {
+      width: 100%;
+      height: 43px;
+      margin-top: 12px;
+      border: 1px solid rgba(225, 230, 240, 0.25);
+      border-radius: 9px;
+      background: linear-gradient(
+        180deg,
+        #d9dce2 0%,
+        #aeb3bd 100%
+      );
+      color: #111216;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition:
+        transform 0.2s ease,
+        filter 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .copy-button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 7px 24px rgba(190, 200, 215, 0.13);
+    }
+
+    .copy-button:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .footer {
+      width: 100%;
+      margin-top: auto;
+      padding-top: 65px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #555a63;
+      font-size: 11px;
+      letter-spacing: 0.35px;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes cardAppear {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        width: min(100% - 30px, 490px);
+        padding-top: 45px;
+      }
+
+      .brand {
+        letter-spacing: -3px;
+      }
+
+      .description {
+        font-size: 13px;
+      }
+
+      .loader-card {
+        margin-top: 32px;
+        padding: 17px;
+      }
+
+      .footer {
+        padding-top: 45px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <div class="background"></div>
+  <div class="grid"></div>
+  <div class="ambient"></div>
+  <div class="cursor-light"></div>
+  <div class="cursor-core" id="cursorCore"></div>
 
-<div class="background"></div>
-<div class="grid"></div>
-<div class="noise"></div>
-<div class="ambient"></div>
-<div class="cursor-light"></div>
-<div class="cursor-core" id="cursorCore"></div>
-
-<header>
-  <div class="brand">
-    <div class="brand-symbol">
-      <svg viewBox="0 0 24 24">
-        <path d="M12 2.5 14.7 9.3 21.5 12 14.7 14.7 12 21.5 9.3 14.7 2.5 12 9.3 9.3Z"/>
-      </svg>
-    </div>
-    <div class="brand-name">ZENITH<span>.</span></div>
-  </div>
-
-  <div class="header-right">
-    <div class="header-label">OFFICIAL WEBSITE</div>
-    <div class="header-divider"></div>
-    <div class="release-label">
-      <span class="release-dot"></span>
-      ZENITH HUB
-    </div>
-  </div>
-</header>
-
-<main>
-  <section class="hero">
-
-    <div class="emblem-wrap">
-      <div class="emblem-ring"></div>
+  <div class="page">
+    <main class="main">
       <div class="emblem">
-        <svg viewBox="0 0 48 48">
-          <path d="M24 3.5 29.5 18.5 44.5 24 29.5 29.5 24 44.5 18.5 29.5 3.5 24 18.5 18.5Z"/>
-          <path d="M24 13 27.5 20.5 35 24 27.5 27.5 24 35 20.5 27.5 13 24 20.5 20.5Z"/>
-        </svg>
-      </div>
-    </div>
-
-    <div class="eyebrow">WELCOME TO</div>
-
-    <h1><span>ZENITH HUB</span></h1>
-
-    <p class="description">
-      Access the latest Zenith Hub release.
-      Everything you need, in one place.
-    </p>
-
-    <div class="loader-panel">
-
-      <div class="panel-top">
-        <div class="panel-title">SCRIPT LOADER</div>
-        <div class="panel-version">ZENITH / RELEASE</div>
+        <span>Z</span>
       </div>
 
-      <button class="copy-button" onclick="copyLoader()">
-        <svg class="copy-icon" viewBox="0 0 24 24">
-          <rect x="8" y="8" width="13" height="13" rx="2"/>
-          <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
-        </svg>
-        COPY LOADER
-      </button>
+      <h1 class="brand">ZENITH.</h1>
 
-      <div id="status" role="status" aria-live="polite"></div>
+      <p class="description">
+        A refined scripting experience, built with simplicity and performance in mind.
+      </p>
 
-      <div class="panel-bottom">
-        <svg viewBox="0 0 24 24">
-          <path d="M12 3 19 6v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6Z"/>
-          <path d="m9 12 2 2 4-4"/>
-        </svg>
-        OFFICIAL ZENITH HUB LOADER
-      </div>
+      <section class="loader-card">
+        <div class="card-heading">
+          <span class="card-title">Loader</span>
 
-    </div>
+          <span class="status">
+            <span class="status-dot"></span>
+            Online
+          </span>
+        </div>
 
-    <div class="hero-line"></div>
+        <div class="code-box">
+          <code id="loaderCode">loadstring(httpget("https://zenith-hub-website.vercel.app/api/loader", {["X-Zenith-Loader"]="1"}))()</code>
+        </div>
 
-  </section>
-</main>
+        <button class="copy-button" id="copyButton">
+          Copy Loader
+        </button>
+      </section>
+    </main>
 
-<footer>
-  <div class="footer-left">ZENITH HUB © 2026</div>
-  <div class="footer-right">OFFICIAL RELEASE</div>
-</footer>
+    <footer class="footer">
+      © 2026 Zenith Hub
+    </footer>
+  </div>
 
-<script>
-/* CURSOR SPOTLIGHT */
+  <script>
+    const loaderCode =
+      'loadstring(httpget("https://zenith-hub-website.vercel.app/api/loader", {["X-Zenith-Loader"]="1"}))()';
 
-const root = document.documentElement;
-const cursorCore = document.getElementById("cursorCore");
+    const copyButton = document.getElementById("copyButton");
 
-let targetX = window.innerWidth / 2;
-let targetY = window.innerHeight / 2;
-let currentX = targetX;
-let currentY = targetY;
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(loaderCode);
+      } catch (error) {
+        const temporaryInput = document.createElement("textarea");
+        temporaryInput.value = loaderCode;
+        temporaryInput.style.position = "fixed";
+        temporaryInput.style.opacity = "0";
+        document.body.appendChild(temporaryInput);
+        temporaryInput.select();
+        document.execCommand("copy");
+        temporaryInput.remove();
+      }
 
-if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  document.addEventListener("mousemove", (event) => {
-    targetX = event.clientX;
-    targetY = event.clientY;
-    document.body.classList.add("cursor-active");
-  });
+      copyButton.textContent = "Copied";
 
-  document.addEventListener("mouseleave", () => {
-    document.body.classList.remove("cursor-active");
-  });
+      setTimeout(() => {
+        copyButton.textContent = "Copy Loader";
+      }, 1600);
+    });
 
-  function animateCursor() {
-    currentX += (targetX - currentX) * 0.12;
-    currentY += (targetY - currentY) * 0.12;
+    const root = document.documentElement;
+    const cursorCore = document.getElementById("cursorCore");
 
-    root.style.setProperty("--mouse-x", currentX + "px");
-    root.style.setProperty("--mouse-y", currentY + "px");
+    let targetX = window.innerWidth / 2;
+    let targetY = window.innerHeight / 2;
+    let currentX = targetX;
+    let currentY = targetY;
 
-    cursorCore.style.left = currentX + "px";
-    cursorCore.style.top = currentY + "px";
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      document.addEventListener("mousemove", (event) => {
+        targetX = event.clientX;
+        targetY = event.clientY;
+        document.body.classList.add("cursor-active");
+      });
 
-    requestAnimationFrame(animateCursor);
-  }
+      document.addEventListener("mouseleave", () => {
+        document.body.classList.remove("cursor-active");
+      });
 
-  animateCursor();
-}
+      function animateCursor() {
+        currentX += (targetX - currentX) * 0.32;
+        currentY += (targetY - currentY) * 0.32;
 
-/* COPY LOADER */
+        root.style.setProperty("--mouse-x", currentX + "px");
+        root.style.setProperty("--mouse-y", currentY + "px");
 
-async function copyLoader() {
-  const loader = 'loadstring(httpget("https://zenith-hub-website.vercel.app/api/loader", {["X-Zenith-Loader"]="1"}))()';
-  const status = document.getElementById("status");
+        cursorCore.style.left = currentX + "px";
+        cursorCore.style.top = currentY + "px";
 
-  try {
-    await navigator.clipboard.writeText(loader);
-    status.textContent = "Loader copied successfully.";
-  } catch {
-    status.textContent = "Unable to copy. Check browser permissions.";
-  }
-}
-</script>
+        requestAnimationFrame(animateCursor);
+      }
 
+      animateCursor();
+    }
+  </script>
 </body>
 </html>
