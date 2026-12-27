@@ -146,8 +146,21 @@
       letter-spacing: -4.5px;
     }
 
-    .hero h1 span {
+    .hero h1 .brand-title {
+      display: block;
+      color: #ededee;
+      font-size: 1em;
+      line-height: .98;
+    }
+
+    .hero h1 .game-subtitle {
+      display: block;
+      margin-top: 12px;
       color: #858991;
+      font-size: clamp(25px, 2.5vw, 32px);
+      font-weight: 550;
+      line-height: 1.15;
+      letter-spacing: -1px;
     }
 
     .hero-description {
@@ -202,12 +215,8 @@
       display: block;
       object-fit: cover;
       object-position: center;
-      opacity: 0;
-      transition: opacity .35s ease, transform .6s ease;
-    }
-
-    .game-visual img.loaded {
       opacity: 1;
+      transition: transform .6s ease;
     }
 
     .game-visual:hover img {
@@ -217,7 +226,7 @@
     .image-fallback {
       position: absolute;
       inset: 0;
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: center;
       flex-direction: column;
@@ -457,8 +466,8 @@
             </div>
 
             <h1>
-              Zenith Hub<span>.</span><br>
-              <span>Blox Fruits</span>
+              <span class="brand-title">Zenith Hub.</span>
+              <span class="game-subtitle">Blox Fruits</span>
             </h1>
 
             <p class="hero-description">
@@ -482,7 +491,9 @@
 
             <img
               id="bloxImage"
+              src="https://tr.rbxcdn.com/180DAY-fe9d424e4ee9e6c60a6e9d81decaf758/256/256/Image/Webp/noFilter"
               alt="Blox Fruits game icon"
+              loading="eager"
             >
 
             <div class="game-overlay">
@@ -516,44 +527,19 @@
   </div>
 
   <script>
-    // Official Roblox Blox Fruits game icon
+    // Direct Roblox CDN image
     const bloxImage = document.getElementById("bloxImage");
     const imageFallback = document.getElementById("imageFallback");
 
-    async function loadBloxFruitsImage() {
-      try {
-        const response = await fetch(
-          "https://thumbnails.roblox.com/v1/games/icons?universeIds=994732206&size=512x512&format=Png&isCircular=false"
-        );
+    bloxImage.addEventListener("load", () => {
+      bloxImage.style.display = "block";
+      imageFallback.style.display = "none";
+    });
 
-        if (!response.ok) {
-          throw new Error("Roblox thumbnail request failed");
-        }
-
-        const result = await response.json();
-        const imageUrl = result.data?.[0]?.imageUrl;
-
-        if (!imageUrl) {
-          throw new Error("No game icon returned");
-        }
-
-        bloxImage.onload = () => {
-          bloxImage.classList.add("loaded");
-          imageFallback.style.display = "none";
-        };
-
-        bloxImage.onerror = () => {
-          imageFallback.style.display = "flex";
-        };
-
-        bloxImage.src = imageUrl;
-      } catch (error) {
-        console.warn("Could not load Blox Fruits icon:", error);
-        imageFallback.style.display = "flex";
-      }
-    }
-
-    loadBloxFruitsImage();
+    bloxImage.addEventListener("error", () => {
+      bloxImage.style.display = "none";
+      imageFallback.style.display = "flex";
+    });
 
     // Loader
     const loaderCode =
