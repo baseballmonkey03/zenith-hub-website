@@ -16,10 +16,9 @@
 
     :root {
       --bg: #090a0c;
-      --text: #f1f1f2;
-      --muted: #92959c;
-      --silver: #c9cbd0;
-      --border: rgba(255,255,255,.11);
+      --text: #ededee;
+      --muted: #92949a;
+      --border: rgba(255,255,255,.10);
     }
 
     html {
@@ -30,10 +29,10 @@
     body {
       min-height: 100vh;
       overflow-x: hidden;
-      background:
-        radial-gradient(ellipse at 72% 35%, #191a1d 0%, transparent 42%),
-        #090a0c;
       color: var(--text);
+      background:
+        radial-gradient(ellipse at 75% 35%, #17181b 0%, transparent 48%),
+        #090a0c;
       font-family: Inter, "Segoe UI", Arial, sans-serif;
     }
 
@@ -57,14 +56,14 @@
     }
 
     .container {
-      width: min(1320px, calc(100% - 100px));
+      width: min(1160px, calc(100% - 80px));
       margin: 0 auto;
     }
 
     /* NAVIGATION */
 
     .navbar {
-      height: 92px;
+      height: 78px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -74,33 +73,27 @@
     .logo {
       display: flex;
       align-items: center;
-      gap: 11px;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -.8px;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 750;
+      letter-spacing: -.5px;
     }
 
     .logo-mark {
-      width: 34px;
-      height: 34px;
+      width: 29px;
+      height: 29px;
       display: grid;
       place-items: center;
       border: 1px solid rgba(255,255,255,.2);
-      border-radius: 8px;
+      border-radius: 6px;
       background: linear-gradient(145deg, #303238, #111215);
       color: #e8e9eb;
-      font-size: 19px;
+      font-size: 16px;
       font-weight: 800;
     }
 
     .logo-name span {
-      color: #777b83;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 36px;
+      color: #85878d;
     }
 
     .nav-links a {
@@ -113,55 +106,44 @@
       color: white;
     }
 
-    .nav-links .nav-cta {
-      padding: 11px 19px;
-      border: 1px solid rgba(255,255,255,.2);
-      border-radius: 5px;
-      color: white;
-    }
-
-    .nav-links .nav-cta:hover {
-      background: rgba(255,255,255,.08);
-    }
-
     /* HERO */
 
     .hero {
-      min-height: 680px;
+      min-height: 570px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       align-items: center;
-      gap: 65px;
-      padding: 85px 0 95px;
+      gap: 55px;
+      padding: 75px 0 85px;
     }
 
     .hero-content {
-      animation: enter .8s ease both;
+      animation: enter .7s ease both;
     }
 
     .eyebrow {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 27px;
-      color: #a4a6ad;
-      font-size: 12px;
-      font-weight: 650;
-      letter-spacing: 2px;
+      gap: 9px;
+      margin-bottom: 22px;
+      color: #a0a2a8;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
     }
 
     .eyebrow-line {
-      width: 25px;
+      width: 20px;
       height: 1px;
       background: #aeb1b9;
     }
 
     .hero h1 {
-      font-size: clamp(76px, 8.5vw, 116px);
-      font-weight: 800;
-      line-height: .94;
-      letter-spacing: -7px;
+      font-size: clamp(58px, 6.5vw, 82px);
+      font-weight: 750;
+      line-height: .98;
+      letter-spacing: -4.5px;
     }
 
     .hero h1 span {
@@ -169,48 +151,35 @@
     }
 
     .hero-description {
-      max-width: 470px;
-      margin-top: 29px;
+      max-width: 410px;
+      margin-top: 23px;
       color: #999ca4;
-      font-size: 16px;
-      line-height: 1.85;
+      font-size: 14px;
+      line-height: 1.8;
     }
 
     .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 26px;
-      margin-top: 37px;
+      margin-top: 30px;
     }
 
     .primary-button {
-      min-height: 49px;
+      min-height: 43px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0 24px;
-      border: 1px solid #d5d7dc;
-      border-radius: 5px;
-      background: #d5d7dc;
+      padding: 0 20px;
+      border: 1px solid #c8cbd1;
+      border-radius: 4px;
+      background: #c8cbd1;
       color: #111215;
-      font-size: 13px;
-      font-weight: 750;
+      font-size: 12px;
+      font-weight: 700;
       transition: .2s ease;
     }
 
     .primary-button:hover {
       background: white;
-      transform: translateY(-2px);
-    }
-
-    .secondary-link {
-      color: #a5a7ad;
-      font-size: 13px;
-      transition: color .2s;
-    }
-
-    .secondary-link:hover {
-      color: white;
+      transform: translateY(-1px);
     }
 
     /* GAME IMAGE */
@@ -218,13 +187,13 @@
     .game-visual {
       position: relative;
       width: 100%;
-      height: 410px;
+      height: 350px;
       overflow: hidden;
-      border: 1px solid rgba(255,255,255,.14);
-      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 9px;
       background: #17181b;
-      box-shadow: 0 35px 100px rgba(0,0,0,.4);
-      animation: enter .9s .12s ease both;
+      box-shadow: 0 25px 75px rgba(0,0,0,.35);
+      animation: enter .8s .1s ease both;
     }
 
     .game-visual img {
@@ -233,11 +202,11 @@
       display: block;
       object-fit: cover;
       object-position: center;
-      transition: transform .7s ease;
+      transition: transform .6s ease;
     }
 
     .game-visual:hover img {
-      transform: scale(1.035);
+      transform: scale(1.025);
     }
 
     .game-overlay {
@@ -246,69 +215,61 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 28px;
+      padding: 23px;
       background: linear-gradient(
         180deg,
-        transparent 40%,
-        rgba(0,0,0,.15) 60%,
-        rgba(0,0,0,.85) 100%
+        transparent 45%,
+        rgba(0,0,0,.7) 100%
       );
     }
 
     .game-label {
       color: #d0d2d8;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      margin-bottom: 9px;
+      font-size: 9px;
+      font-weight: 650;
+      letter-spacing: 1.6px;
+      margin-bottom: 7px;
     }
 
     .game-title {
-      font-size: 28px;
-      font-weight: 750;
-      letter-spacing: -.8px;
-    }
-
-    .game-subtitle {
-      margin-top: 7px;
-      color: #c0c2c8;
-      font-size: 12px;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -.5px;
     }
 
     /* LOADER */
 
     .loader-section {
-      padding: 55px 0 85px;
+      padding: 42px 0 75px;
       border-top: 1px solid rgba(255,255,255,.08);
     }
 
     .loader-heading {
       display: flex;
-      align-items: end;
+      align-items: center;
       justify-content: space-between;
-      margin-bottom: 22px;
+      margin-bottom: 19px;
     }
 
     .loader-heading h2 {
-      font-size: 27px;
+      font-size: 22px;
       font-weight: 650;
-      letter-spacing: -.8px;
+      letter-spacing: -.5px;
     }
 
     .loader-heading p {
-      margin-bottom: 4px;
-      color: #888b93;
-      font-size: 12px;
+      color: #85878d;
+      font-size: 11px;
     }
 
     .loader-box {
       display: flex;
       align-items: center;
-      gap: 18px;
-      min-height: 83px;
-      padding: 15px 17px 15px 22px;
+      gap: 16px;
+      min-height: 70px;
+      padding: 13px 14px 13px 18px;
       border: 1px solid var(--border);
-      border-radius: 7px;
+      border-radius: 6px;
       background: #111215;
     }
 
@@ -317,53 +278,52 @@
       min-width: 0;
       color: #b8bbc2;
       font-family: Consolas, "Courier New", monospace;
-      font-size: 12px;
+      font-size: 11px;
       line-height: 1.8;
       overflow-wrap: anywhere;
     }
 
     .copy-button {
       flex-shrink: 0;
-      min-width: 125px;
-      height: 43px;
-      border: 1px solid #d5d7dc;
+      min-width: 112px;
+      height: 39px;
+      border: 1px solid #c8cbd1;
       border-radius: 4px;
-      background: #d5d7dc;
+      background: #c8cbd1;
       color: #111215;
-      font-size: 12px;
-      font-weight: 750;
+      font-size: 11px;
+      font-weight: 700;
       cursor: pointer;
       transition: .2s ease;
     }
 
     .copy-button:hover {
       background: white;
-      transform: translateY(-1px);
     }
 
     /* FOOTER */
 
     .footer {
-      min-height: 78px;
+      min-height: 65px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       border-top: 1px solid rgba(255,255,255,.07);
       color: #777a82;
-      font-size: 11px;
+      font-size: 10px;
     }
 
     .footer-logo {
       color: #d5d7dc;
-      font-size: 13px;
-      font-weight: 800;
+      font-size: 12px;
+      font-weight: 750;
       letter-spacing: .5px;
     }
 
     @keyframes enter {
       from {
         opacity: 0;
-        transform: translateY(14px);
+        transform: translateY(10px);
       }
       to {
         opacity: 1;
@@ -371,33 +331,19 @@
       }
     }
 
-    @media (max-width: 850px) {
+    @media (max-width: 800px) {
       .container {
         width: calc(100% - 48px);
       }
 
       .hero {
         grid-template-columns: 1fr;
-        gap: 48px;
-        padding: 80px 0;
-      }
-
-      .hero-content {
-        text-align: center;
-      }
-
-      .eyebrow,
-      .hero-actions {
-        justify-content: center;
-      }
-
-      .hero-description {
-        margin-left: auto;
-        margin-right: auto;
+        gap: 38px;
+        padding: 75px 0 65px;
       }
 
       .game-visual {
-        height: 360px;
+        height: 330px;
       }
     }
 
@@ -407,48 +353,34 @@
       }
 
       .navbar {
-        height: 75px;
-      }
-
-      .nav-links {
-        gap: 14px;
-      }
-
-      .nav-links a:not(.nav-cta) {
-        display: none;
+        height: 70px;
       }
 
       .hero {
-        padding: 75px 0 65px;
+        padding: 65px 0 55px;
       }
 
       .hero h1 {
-        font-size: 68px;
-        letter-spacing: -4px;
+        font-size: 59px;
+        letter-spacing: -3px;
       }
 
       .hero-description {
-        font-size: 14px;
+        font-size: 13px;
       }
 
       .game-visual {
-        height: 270px;
+        height: 245px;
       }
 
-      .game-title {
-        font-size: 23px;
-      }
-
-      .loader-heading {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 8px;
+      .loader-heading h2 {
+        font-size: 19px;
       }
 
       .loader-box {
         align-items: stretch;
         flex-direction: column;
-        padding: 17px;
+        padding: 15px;
       }
 
       .copy-button {
@@ -456,7 +388,7 @@
       }
 
       .footer {
-        gap: 12px;
+        gap: 10px;
         flex-wrap: wrap;
       }
     }
@@ -484,8 +416,6 @@
 
         <div class="nav-links">
           <a href="#loader">Loader</a>
-          <a href="https://discord.com/" target="_blank" rel="noopener">Discord</a>
-          <a href="#loader" class="nav-cta">Get started</a>
         </div>
       </nav>
 
@@ -494,26 +424,21 @@
           <div class="hero-content">
             <div class="eyebrow">
               <span class="eyebrow-line"></span>
-              THE ZENITH EXPERIENCE
+              ZENITH HUB
             </div>
 
             <h1>
               ZENITH<span>.</span><br>
-              <span>Beyond.</span>
+              <span>Blox Fruits</span>
             </h1>
 
             <p class="hero-description">
-              A clean, streamlined experience for Blox Fruits.
-              Designed around simplicity, with everything you need
-              in one place.
+              A simple, streamlined experience for Blox Fruits.
+              Everything in one place, with no unnecessary clutter.
             </p>
 
             <div class="hero-actions">
-              <a href="#loader" class="primary-button">Get the loader</a>
-              <a href="https://www.roblox.com/games/2753915549/Blox-Fruits"
-                 target="_blank" rel="noopener" class="secondary-link">
-                View Blox Fruits ↗
-              </a>
+              <a href="#loader" class="primary-button">View loader</a>
             </div>
           </div>
 
@@ -522,28 +447,26 @@
              target="_blank" rel="noopener">
             <img
               src="https://www.roblox.com/asset-thumbnail/image?assetId=2753915549&width=768&height=432&format=png"
-              alt="Blox Fruits game artwork"
-              onerror="this.style.display='none';"
+              alt="Blox Fruits artwork"
             >
 
             <div class="game-overlay">
-              <div class="game-label">AVAILABLE GAME</div>
+              <div class="game-label">FEATURED GAME</div>
               <div class="game-title">Blox Fruits</div>
-              <div class="game-subtitle">Explore the Zenith experience</div>
             </div>
           </a>
         </section>
 
         <section class="loader-section" id="loader">
           <div class="loader-heading">
-            <h2>Get started.</h2>
+            <h2>Loader</h2>
             <p>Matcha Lua</p>
           </div>
 
           <div class="loader-box">
             <code class="loader-code" id="loaderCode"></code>
             <button class="copy-button" id="copyButton">
-              Copy loader
+              Copy
             </button>
           </div>
         </section>
@@ -580,11 +503,11 @@
         input.remove();
       }
 
-      copyButton.textContent = "Copied!";
+      copyButton.textContent = "Copied";
 
       setTimeout(() => {
-        copyButton.textContent = "Copy loader";
-      }, 1600);
+        copyButton.textContent = "Copy";
+      }, 1500);
     });
 
     // Falling snow
@@ -608,15 +531,15 @@
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.min(95, Math.floor(width / 13));
+      const count = Math.min(85, Math.floor(width / 14));
 
       flakes = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        radius: Math.random() * 1.7 + 0.5,
-        speed: Math.random() * 0.65 + 0.25,
-        drift: Math.random() * 0.35 - 0.175,
-        opacity: Math.random() * 0.4 + 0.18
+        radius: Math.random() * 1.5 + .4,
+        speed: Math.random() * .55 + .2,
+        drift: Math.random() * .3 - .15,
+        opacity: Math.random() * .35 + .15
       }));
     }
 
