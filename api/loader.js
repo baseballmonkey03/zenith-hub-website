@@ -19,7 +19,10 @@ function getBrowserPage() {
 }
 
 export default async function handler(req, res) {
-  if (req.headers["x-zenith-loader"] !== "1") {
+  const isRootLoader = req.query.source === "root";
+  const isLegacyLoader = req.headers["x-zenith-loader"] === "1";
+
+  if (!isRootLoader && !isLegacyLoader) {
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.setHeader("Cache-Control", "no-store");
     return res.status(404).send(getBrowserPage());
